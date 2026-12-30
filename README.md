@@ -1,4 +1,6 @@
-# Mình đi đâu? 3D
+# Mình đi đâu? 3D · Việt Nam
+
+Phát triển bởi **Long Ngo** · [MIT](LICENSE)
 
 **[Mở ứng dụng trên GitHub Pages](https://adminvsrm.github.io/minhdidau/)** · Không cần đăng nhập
 
@@ -12,13 +14,20 @@ Video được tạo trên máy người dùng. Không tải video lên máy ch�
 
 ## Chọn hành trình
 
-Tạo hoạt ảnh bản đồ ngay trong trình duyệt. Tải [index.html](https://github.com/adminvsrm/minhdidau/raw/refs/heads/main/index.html) và mở bằng Chrome, Edge hoặc Firefox phiên bản mới. Không cần cài đặt hay khóa API. Có thể đưa chính tệp này lên máy chủ web tĩnh.
+Chọn **Việt Nam** để xem toàn quốc hoặc **Vừa tuyến** để căn lại hành trình. Dùng nút **Tối** và **Sáng** để đổi nền. Tải [index.html](https://github.com/adminvsrm/minhdidau/raw/refs/heads/main/index.html) và mở bằng Chrome, Edge hoặc Firefox phiên bản mới. Không cần cài đặt hay khóa API. Có thể đưa chính tệp này lên máy chủ web tĩnh.
 
 1. Chọn A và B bằng cách nhấn bản đồ, kéo ghim hoặc nhập địa danh rồi nhấn Enter và chọn kết quả. Tọa độ có dạng `10.243, 106.375`.
 2. Chọn phương tiện và kiểu đường. Ô tô, SUV, xe đạp và đi bộ hỗ trợ định tuyến qua OSRM. Các biểu tượng khác dùng đường thẳng, đường cong hoặc tuyến tự vẽ. Không dùng để dẫn đường.
 3. Trong chế độ tự vẽ, nhấn bản đồ theo thứ tự để thêm điểm giữa A và B. Kéo điểm để chỉnh, hoặc xóa điểm vừa thêm.
 4. Nhấn ▶ để phát, kéo thanh thời gian để tua. Thời lượng mặc định ở tốc độ 1× là 12 giây và độc lập với thời gian di chuyển ước tính.
 
-## Dữ liệu và kết nối
+## Bản đồ và phạm vi
 
-Leaflet được nhúng trong HTML, kèm giấy phép BSD. Bản đồ nền [CARTO](https://carto.com/attributions) sử dụng dữ liệu [OpenStreetMap](https://www.openstreetmap.org/copyright). Khi tải bản đồ, dịch vụ nhận vùng hiển thị. Truy vấn địa danh ngoài danh sách có sẵn được gửi đến Photon (Komoot). Chế độ bám đường gửi tọa độ hai đầu tới routing.openstreetmap.de. Các dịch vụ công cộng cần Internet và có thể giới hạn lượt truy cập. Sơ đồ dự phòng chỉ minh họa một phần Việt Nam. Không có máy chủ riêng lưu chuyến đi.
+- [Vietflex OpenMap](https://vietflexmap.github.io/openmap/) cung cấp bộ hiển thị MapLibre với nhãn tiếng Việt, nền sáng và tối của OpenFreeMap, OpenMapTiles và [OpenStreetMap](https://www.openstreetmap.org/copyright). Khi WebGL 2 không khả dụng hoặc nền vector gặp lỗi, ứng dụng dùng lớp Vietflex TEDP từ [tedp.vn](https://tedp.vn/) cho bản đồ và MP4.
+- Tìm kiếm lọc theo Việt Nam. Bộ lọc tọa độ sử dụng đường bao [Natural Earth 1:50m](https://www.naturalearthdata.com/) thuộc phạm vi công cộng, có vùng đệm và các vùng đảo gần đúng. Đây là bộ lọc giao diện. Có thể có sai lệch gần biên giới, bờ biển và đảo nhỏ. Khung nhìn vẫn có thể hiện một phần các nước lân cận. Đường thẳng và đường cong minh họa có thể vượt ngoài vùng chọn.
+- Google Fonts cung cấp [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro). Nếu không tải được, trình duyệt dùng phông hệ thống. Bố cục tự chuyển theo chiều rộng và hướng màn hình.
+- Bản đồ cần kết nối Internet. Khi tải bản đồ, dịch vụ nhận vùng hiển thị. Truy vấn ngoài danh sách địa danh có sẵn được gửi tới Photon (Komoot). Chế độ bám đường gửi tọa độ hai đầu tới routing.openstreetmap.de. Dịch vụ công cộng có thể giới hạn lượt truy cập.
+
+## Giấy phép
+
+© 2026 Long Ngo. [MIT](LICENSE) áp dụng cho mã ứng dụng do Long Ngo phát triển. Leaflet giữ giấy phép BSD được nhúng trong HTML. Phông chữ, thư viện, hình ảnh và dữ liệu bản đồ của bên thứ ba tuân theo giấy phép và điều khoản của từng nhà cung cấp.
