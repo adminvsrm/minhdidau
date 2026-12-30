@@ -122,18 +122,38 @@ footer{bottom:36px}
 @media(max-width:355px){.floating button{padding:4px;font-size:11px}#export{padding:6px;font-size:11px}}
 #map .leaflet-tile-pane{transition:filter .15s}
 @media(max-width:380px){.floating button{padding:5px;font-size:11px}}
+#legs{max-height:146px;overflow:auto;display:grid;gap:5px;margin-top:5px}
+#legs button{text-align:left;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:9px 10px;font-size:13px}
+#add,#sample,#remove{font-size:12px;min-height:36px;padding:4px}
+#remove{color:#aa3728}#insert{background:#edf7f5;padding:8px;border-radius:12px}
+#settings{display:flex;justify-content:space-between;gap:5px;padding:15px 0 10px;font-size:13px;font-weight:600}
+#settings label{display:flex;align-items:center;gap:3px;cursor:pointer}#settings input{width:17px;height:17px;accent-color:#007963}
+#relief{width:45%;padding:7px 10px}.options{margin-top:12px}
+#watch{display:block;color:white;background:#006a59;width:100%;padding:12px;margin-top:13px}
+#cinema{position:absolute;inset:0;background:#0d232d;z-index:4}
+#screen{position:absolute;top:51%;left:0;transform:translateY(-50%);width:100%;height:calc(100% - 168px);object-fit:contain}
+#back{position:absolute;left:12px;top:12px;color:#153745}
+#export{z-index:6}footer{z-index:5}
+#busy{position:absolute;top:46%;text-align:center;width:100%;padding:12px;color:white;font-size:14px}
+#cinema:not([hidden])~footer{bottom:12px}
+@media(max-width:740px),(max-height:520px){#screen{top:48%;height:calc(100% - 120px)}#back{top:8px;font-size:12px}#settings{font-size:12px}#cinema:not([hidden])~footer{bottom:9px}}
 </style>
 <aside>
 <header><svg width="42" height="42" viewBox="0 0 26 26" fill="none" stroke="white" stroke-width="2.4"><circle cx="5" cy="21" r="3"/><path d="M8 21h10a4 4 0 0 0 0-8H7a4 4 0 0 1 0-8h10"/><circle cx="20" cy="5" r="3" fill="#ffbc62"/></svg><div><strong>Mình đi đâu? 3D</strong><small>Việt Nam · <span id="provider">Đang tải bản đồ…</span></small></div></header>
 <div class="row"><b>Hành trình</b><button class="link" id="swap">Đảo chiều</button></div>
+<div id="legs" aria-label="Danh sách chặng"></div>
+<div class="row"><button id="add" class="link">+ Thêm điểm dừng</button><button id="remove" class="link" hidden>Xóa</button><button id="sample" class="link">Mẫu 3 chặng</button></div>
+<div id="insert" hidden><select id="where" aria-label="Vị trí điểm mới"><option value="last">Nối vào cuối hành trình</option><option value="between">Chèn giữa hai điểm đang chọn</option></select><div class="field"><input id="in2" aria-label="Điểm dừng mới" placeholder="Tên nơi đến hoặc tọa độ"><button id="find2">Tìm</button></div></div>
 <div id="fields"></div><div id="results"></div>
 <div id="hint" role="status">Chạm bản đồ để đặt điểm đi, sau đó đặt điểm đến.</div>
 <div class="row"><h2>Phương tiện 3D</h2><label class="row"><small>Màu</small><input type="color" id="color" value="#f05a2a"></label></div><div id="vehicles"></div>
 <h2><label for="mode">Kiểu đường đi</label></h2>
 <select id="mode"><option value="arc">Đường cong mô phỏng</option><option value="road">Bám đường thực tế</option><option value="line">Đường thẳng</option><option value="draw">Tự vẽ qua các điểm</option></select>
 <div id="edit" hidden><button class="link" id="undo">Bỏ điểm cuối vừa thêm</button><button class="link" id="clear">Xóa điểm qua</button></div>
-<div class="row options"><label>Thời lượng<select id="duration"><option value="6">6 giây</option><option value="12" selected>12 giây</option><option value="24">24 giây</option></select></label><label>Video MP4<select id="quality"><option value="720">HD 720p</option><option value="1080">Full HD 1080p</option></select></label></div>
-<div id="summary"><small>Độ dài tuyến</small><b id="km"></b><div id="note" role="status"></div><button id="retry" hidden>Thử lại</button></div>
+<div id="settings"><label><input type="checkbox" id="terrain" checked> Địa hình 3D</label><label><input type="checkbox" id="follow" checked> Camera bám theo</label></div>
+<div class="row"><label for="relief"><small>Độ nổi địa hình</small></label><select id="relief"><option value=".5">Nhẹ</option><option value="1" selected>Vừa</option><option value="1.35">Cao</option></select></div>
+<div class="row options"><label>Thời lượng<select id="duration"><option value="6">6 giây</option><option value="12" selected>12 giây</option><option value="24">24 giây</option></select></label><label>Video MP4<select id="quality"><option value="720">HD 720p</option><option value="1080">Full HD 1080p</option><option value="2160">4K UHD</option></select></label></div>
+<button id="watch">Xem phim hành trình</button><small id="advice" hidden>4K cần nhiều bộ nhớ và mạng ổn định. Nếu thiết bị bị chậm, hãy chọn 1080p.</small><div id="summary"><small>Độ dài tuyến</small><b id="km"></b><div id="note" role="status"></div><button id="retry" hidden>Thử lại</button></div>
 <div class="credit">Phát triển bởi <a href="https://github.com/adminvsrm">Long Ngo</a> · <a href="https://github.com/adminvsrm/minhdidau/blob/main/LICENSE">MIT</a></div>
 </aside>
 <main><div id="vf" aria-hidden="true"></div><div id="map" aria-label="Bản đồ hành trình Việt Nam"></div>
@@ -141,7 +161,7 @@ footer{bottom:36px}
 <div id="warning" hidden>Sơ đồ minh họa · Không tải được bản đồ</div>
 <button id="export">Xuất MP4</button>
 <dialog id="dialog"><canvas id="preview"></canvas><video id="movie" controls playsinline hidden style="width:100%;border-radius:12px"></video><div id="status" role="status"></div><div class="row"><button id="close">Hủy</button><a id="download" download="minhdidau-3D.mp4" hidden>Tải MP4</a></div></dialog>
-<footer><button id="play" aria-label="Phát">▶</button><input type="range" aria-label="Vị trí phát" id="seek" min="0" max="1000" value="0"><output id="time"></output><select id="speed" aria-label="Tốc độ phát"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></footer>
+<div id="cinema" hidden><canvas id="screen"></canvas><div id="busy" role="status"></div><button id="back">Chỉnh tuyến</button></div><footer><button id="play" aria-label="Phát">▶</button><input type="range" aria-label="Vị trí phát" id="seek" min="0" max="1000" value="0"><output id="time"></output><select id="speed" aria-label="Tốc độ phát"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></footer>
 </main>
 <script defer src="https://vietflexmap.github.io/openmap/plugins/basemaps.js"></script>
 <script defer src="https://vietflexmap.github.io/openmap/dist/vietflex.js"></script>
@@ -294,6 +314,7 @@ const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().r
 let searchId=0
 function resetSearch(){searchId++;$('results').replaceChildren();ends.forEach(([name],i)=>$('in'+i).value=name)}
 function choose(i,item){
+ if(i===2)return addStop(item)
  if(!vietnam(coord(item)))return rejectPoint()
  ends[i]=item;resetSearch();target=mode.value==="draw"?2:1-i;update()
 }
@@ -330,8 +351,8 @@ for(let i=0;i<2;i++){
  const title=i?'Điểm đến':'Điểm đi'
  $('fields').insertAdjacentHTML('beforeend','<div class="field"><button title="Chọn trên bản đồ" aria-label="Chọn '+title+' trên bản đồ" id="pick'+i+'"><span class="pin '+(i?'end':'')+'">'+(i?'B':'A')+'</span></button><input id="in'+i+'" aria-label="'+title+'" placeholder="'+title+'" autocomplete="off"><button aria-label="Tìm '+title+'" id="find'+i+'"><svg width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M13 13l6 6"/></svg></button></div>')
  const input=$('in'+i)
- $('pick'+i).onclick=()=>{resetSearch();target=i;hint()}
- input.onfocus=()=>{target=i;hint();input.select()}
+ $('pick'+i).onclick=()=>{stop();leaveCinema();adding=false;itinerary();resetSearch();target=i;hint()}
+ input.onfocus=()=>{if(adding){adding=false;itinerary()}target=i;hint();input.select()}
  input.oninput=()=>{searchId++;$('results').replaceChildren()}
  input.onkeydown=e=>{if(e.key==='Enter')search(i);if(e.key==='Escape')resetSearch()}
  $('find'+i).onclick=()=>search(i)
@@ -342,7 +363,7 @@ const route=L.polyline([],{color:'#00836b',weight:5,dashArray:'5 10',interactive
 const passed=L.polyline([],{color:'#007863',weight:6,interactive:false}).addTo(map)
 let ride,path=[],lengths=[],progress=0,frame,last,request
 function fit(){
- const points=path.length?path:ends.map(coord)
+ const points=path.length?path:stops.map(coord)
  map.fitBounds(points,{paddingTopLeft:[Math.min(100,map.getSize().x/4),Math.min(105,map.getSize().y*.31)],paddingBottomRight:[Math.min(100,map.getSize().x/4),Math.min(140,map.getSize().y*.38)],maxZoom:16,animate:false})
 }
 $('fit').onclick=fit
@@ -360,9 +381,12 @@ function render(t){
  $('seek').value=progress*1000
  $('time').textContent=(progress*$('duration').value).toFixed(1)+' / '+$('duration').value+' s'
  if(!path.length)return
- const {i,p,angle}=position(progress)
+ if(previewDraw){previewDraw(progress);return}
+ const {i,p,angle,part}=position(progress)
  passed.setLatLngs([...path.slice(0,i),p]);ride.setLatLng(p)
- paintRide(angle)
+ const cv=ride.getElement().firstChild,c=cv.getContext('2d')
+ c.clearRect(0,0,192,192);model(c,part.id,angle,96,96,146,progress,part.color)
+ if($('follow').checked&&frame)map.panTo(p,{animate:false})
 }
 function tick(now){
  render(progress+(now-last)*Number($('speed').value)/(1000*$('duration').value));last=now
@@ -370,6 +394,11 @@ function tick(now){
 }
 play.onclick=()=>{
  if(frame)return stop()
+ if(previewJob&&!previewDraw)return
+ if(!previewDraw&&$('follow').checked){
+  if(progress>=1)render(0)
+  map.setView(position(progress).p,Math.min(17,map.getBoundsZoom(L.latLngBounds(path))+1),{animate:false})
+ }
  if(progress>=1)render(0)
  play.textContent='Ⅱ';play.setAttribute('aria-label','Tạm dừng');last=performance.now();frame=requestAnimationFrame(tick)
 }
@@ -395,61 +424,164 @@ function pin(point,i,name){
  if(mid){via[i-2]=p;update(false)}else choose(i,[label(p),...p])
  })
 }
-function update(zoom=true){
- request?.abort();request=null;stop();marks.clearLayers();path=[];render(0)
+const stops=[...ends]
+function leg(id=5,kind='arc',color='#f05a2a'){return {id,kind,color,via:[]}}
+let legs=[leg()],active=0,adding=false,segments=[],previewDraw,previewJob
+const roadCache=new Map()
+const getLeg=()=>legs[active]
+function loadLeg(index,zoom=false){
+ active=index;adding=false
+ const l=getLeg()
+ ends=stops.slice(index,index+2);vehicle=l.id;mode.value=l.kind;via=l.via
+ $('color').value=l.color
+ resetSearch();target=l.kind==='draw'?2:0;update(zoom)
+}
+function itinerary(){
+ $('legs').replaceChildren()
+ legs.forEach((l,i)=>{
+  const b=document.createElement('button')
+  b.textContent=(i+1)+'. '+stops[i][0]+' → '+stops[i+1][0]+' · '+choices[l.id][1]
+  b.setAttribute('aria-pressed',i===active)
+  b.onclick=()=>loadLeg(i)
+  $('legs').append(b)
+ })
+ const current=$('legs').children[active]
+ $('legs').scrollTop=Math.max(0,current.offsetTop-$('legs').firstElementChild.offsetTop-38)
+ $('remove').hidden=legs.length===1
+ $('remove').textContent=active===legs.length-1?'Xóa điểm cuối':'Xóa điểm dừng '+(active+1)
+ $('add').textContent=adding?'Hủy thêm điểm':'+ Thêm điểm dừng'
+ $('insert').hidden=!adding
+}
+function addStop(item){
+ if(!vietnam(coord(item)))return rejectPoint()
+ const n=$('where').value==='last'?legs.length:active
+ const k=n+1
+ if([stops[n],stops[k]].some(p=>p&&map.distance(coord(p),coord(item))<1)){
+  $('results').textContent='Hãy chọn điểm khác với hai điểm liền kề.';return
+ }
+ const prev=legs[n]||legs.at(-1)
+ stops.splice(k,0,item)
+ legs.splice(k,0,leg(prev.id,prev.kind,prev.color))
+ loadLeg(Math.min(k,legs.length-1),true)
+}
+$('add').onclick=()=>{
+ leaveCinema();stop();adding=!adding
+ resetSearch();itinerary()
+ if(adding){
+  $('in2').value='';$('in2').focus()
+  $('hint').textContent='Chạm bản đồ hoặc tìm địa danh để thêm điểm.'
+ }else hint()
+}
+$('remove').onclick=()=>{
+ if(legs.length===1)return
+ stops.splice(active+1,1)
+ legs.splice(Math.min(active+1,legs.length-1),1)
+ loadLeg(Math.min(active,legs.length-1),true)
+}
+$('in2').onkeydown=e=>{if(e.key==='Enter')search(2);if(e.key==='Escape')$('add').click()}
+$('in2').oninput=()=>{searchId++;$('results').replaceChildren()}
+$('find2').onclick=()=>search(2)
+$('sample').onclick=()=>{
+ stops.splice(0,stops.length,cities[0],cities[6],cities[7],cities[1])
+ legs=[leg(5,'arc','#f05a2a'),leg(1,'line','#087d78'),leg(6,'line','#436fc9')]
+ loadLeg(0,true)
+}
+async function geometry(l,a,b,signal){
+ if(map.distance(a,b)<1&&!(l.kind==='draw'&&l.via.length))throw Error('Hai điểm liền kề phải khác nhau.')
+ if(l.kind==='arc')return arc(a,b)
+ if(l.kind==='draw')return [a,...l.via,b]
+ if(l.kind!=='road')return [a,b]
+ const profile=choices[l.id][2]
+ const coords=[a,b].map(([y,x])=>x+','+y).join(';')
+ const key=profile+coords
+ if(!roadCache.has(key)){
+  const res=await fetch('https://routing.openstreetmap.de/routed-'+profile+'/route/v1/driving/'+coords+'?overview=full&geometries=geojson',{signal:AbortSignal.any([signal,AbortSignal.timeout(17000)])})
+  const r=(await res.json()).routes?.[0]
+  if(!r)throw Error('Không tìm được đường. Hãy đổi điểm hoặc chọn Tự vẽ.')
+  if(r.geometry.coordinates.some(([x,y],i)=>i%12===0&&!vietnam([y,x])))throw Error('Tuyến vượt phạm vi Việt Nam.')
+  if(roadCache.size>30)roadCache.delete(roadCache.keys().next().value)
+  roadCache.set(key,{duration:r.duration,points:r.geometry.coordinates.map(([x,y])=>[y,x])})
+ }
+ const road=roadCache.get(key)
+ l.duration=road.duration
+ return [a,...road.points,b]
+}
+async function update(zoom=true){
+ leaveCinema();request?.abort();stop();marks.clearLayers();path=[];segments=[];render(0)
+ const controller=request=new AbortController()
+ const l=getLeg()
+ Object.assign(l,{id:vehicle,kind:mode.value,via,color:$('color').value})
+ stops[active]=ends[0];stops[active+1]=ends[1]
+ adding=false;itinerary()
  for(const line of [track,route,passed])line.setLatLngs([])
- const [a,b]=ends.map(coord),kind=mode.value
- const [icon,name,profile]=choices[vehicle]
- $('edit').hidden=kind!=='draw'
+ $('edit').hidden=l.kind!=='draw'
  $('undo').disabled=$('clear').disabled=!via.length
  $('retry').hidden=true
- mode.options[1].disabled=!profile
+ mode.options[1].disabled=!choices[vehicle][2]
  Array.from($('vehicles').children).forEach((el,i)=>el.setAttribute('aria-pressed',i===vehicle))
  hint()
- ends.forEach(([name,...p],i)=>pin(p,i,name))
- if(kind==='draw')via.forEach((p,i)=>pin(p,i+2))
- $('export').disabled=play.disabled=$('seek').disabled=true;$('km').textContent='—'
+ stops.forEach(([name,...p],i)=>{
+  if(i===active||i===active+1)pin(p,i-active,name)
+  else{
+   const b=L.marker(p,{icon:L.divIcon({className:'marker',iconSize:[28,28],html:'<span class="pin">'+(i+1)+'</span>'})}).addTo(marks)
+   const span=document.createElement('span');span.textContent=name
+   b.bindTooltip(span);b.on('click',()=>loadLeg(Math.min(i,legs.length-1)))
+  }
+ })
+ if(l.kind==='draw')via.forEach((p,i)=>pin(p,i+2))
+ $('watch').disabled=$('export').disabled=play.disabled=$('seek').disabled=true;$('km').textContent='—'
  if(zoom)fit()
- if(map.distance(a,b)<1&&!(kind==='draw'&&via.length)){$('note').textContent='Hãy chọn hai địa điểm khác nhau.';return}
- function ready(points,note){
- if(points.length<2)throw Error()
- path=points;lengths=[0]
+ const parts=[],points=[]
+ for(let i=0;i<legs.length;i++){
+  const part=legs[i]
+  $('note').textContent='Đang dựng chặng '+(i+1)+' / '+legs.length+'…'
+  let pts
+  try{pts=await geometry(part,coord(stops[i]),coord(stops[i+1]),controller.signal)}
+  catch(err){
+   if(controller.signal.aborted)return
+   $('note').textContent='Chặng '+(i+1)+' · '+(err.constructor===Error?err.message:'Dịch vụ định tuyến chưa phản hồi. Thử lại hoặc chọn Tự vẽ.')
+   $('retry').hidden=false;return
+  }
+  if(controller.signal.aborted)return
+  const start=Math.max(0,points.length-1)
+  for(const p of pts)if(!points.length||map.distance(p,points.at(-1))>.01)points.push(p)
+  if(points.length<=start+1){$('note').textContent='Chặng '+(i+1)+' quá ngắn.';return}
+  parts.push({start,end:points.length-1,part})
+ }
+ path=points;segments=parts;lengths=[0]
  for(let i=1;i<path.length;i++)lengths.push(lengths[i-1]+map.distance(path[i-1],path[i]))
  const dist=lengths.at(-1)
- $('km').textContent=dist<1000?Math.round(dist)+' m':(dist/1000).toLocaleString('vi-VN',{maximumFractionDigits:1})+' km'
- $('note').textContent=note
+ let weight=0
+ for(const seg of segments){
+  seg.from=weight;seg.distance=lengths[seg.end]-lengths[seg.start]
+  weight+=Math.sqrt(seg.distance/dist)+.15
+  seg.to=weight
+ }
+ for(const seg of segments){seg.from/=weight;seg.to/=weight}
+ $('km').textContent=km(dist)
+ $('note').textContent='Chặng '+(active+1)+' / '+legs.length+' · '+km(parts[active].distance)+' · '+(l.kind==='road'?Math.floor(l.duration/3600)+' giờ '+Math.floor(l.duration%3600/60)+' phút theo OSRM':'Tuyến mô phỏng')
  track.setLatLngs(path);route.setLatLngs(path)
- ride=L.marker(a,{interactive:false,zIndexOffset:1000,icon:L.divIcon({className:'ride',iconSize:[96,96],html:'<canvas width="192" height="192" style="width:96px;height:96px"></canvas>'})}).addTo(marks)
+ if(legs.length>1)L.polyline(path.slice(parts[active].start,parts[active].end+1),{color:l.color,weight:4,interactive:false}).addTo(marks)
+ ride=L.marker(path[0],{interactive:false,zIndexOffset:1000,icon:L.divIcon({className:'ride',iconSize:[96,96],html:'<canvas width="192" height="192" style="width:96px;height:96px"></canvas>'})}).addTo(marks)
  if(zoom)fit()
- $('export').disabled=play.disabled=$('seek').disabled=false
- render(0)
- }
- if(kind!=='road'){
- ready(kind==='arc'?arc(a,b):kind==='draw'?[a,...via,b]:[a,b],name+' · Tuyến minh họa, không dùng để dẫn đường.')
- return
- }
- $('note').textContent='Đang tìm đường cho '+name.toLowerCase()+'…'
- const controller=request=new AbortController()
- const timeout=setTimeout(()=>controller.abort(),13000)
- const coords=[a,b].map(([y,x])=>x+','+y).join(';')
- fetch('https://routing.openstreetmap.de/routed-'+profile+'/route/v1/driving/'+coords+'?overview=full&geometries=geojson',{signal:controller.signal})
- .then(r=>r.json()).then(data=>{
- if(request!==controller||controller.signal.aborted)return
- const r=data.routes[0]
- if(r.geometry.coordinates.some(([x,y],i)=>i%12===0&&!vietnam([y,x]))){
-  $('note').textContent='Tuyến vượt vùng hỗ trợ Việt Nam. Hãy đổi điểm hoặc tự vẽ tuyến.'
-  return
- }
- ready(r.geometry.coordinates.map(([x,y])=>[y,x]),name+' · Khoảng '+Math.floor(r.duration/3600)+" giờ "+Math.floor(r.duration%3600/60)+' phút theo OSRM. Điểm được ghép vào đường gần nhất.')
- }).catch(()=>{
- if(request!==controller)return
- $('note').textContent='Không tìm được đường hoặc dịch vụ bận. Thử lại, đổi điểm hoặc chọn Tự vẽ.'
- $('retry').hidden=false
- }).finally(()=>clearTimeout(timeout))
+ $('watch').disabled=$('export').disabled=play.disabled=$('seek').disabled=false
+ render(parts[active].from)
 }
-function changeMode(){
- target=mode.value==='draw'?2:0;update()
+function km(d){return d<1000?Math.round(d)+' m':(d/1000).toLocaleString('vi-VN',{maximumFractionDigits:1})+' km'}
+function position(t){
+ const index=segments.findIndex(seg=>t<seg.to)
+ const n=index<0?segments.length-1:index
+ const seg=segments[n],u=(t-seg.from)/(seg.to-seg.from)
+ const f=Math.min(1,u/(n===segments.length-1?1:.92))
+ const dist=lengths[seg.start]+f*seg.distance
+ let lo=seg.start+1,hi=seg.end
+ while(lo<hi){const mid=(lo+hi)>>1;if(lengths[mid]<dist)lo=mid+1;else hi=mid}
+ const i=lo,k=(dist-lengths[i-1])/(lengths[i]-lengths[i-1])
+ const a=path[i-1],b=path[i],p=a.map((v,j)=>v+(b[j]-v)*k)
+ const d=map.project(b,17).subtract(map.project(a,17))
+ return {p,i,n,k,part:seg.part,angle:Math.atan2(d.y,d.x)}
 }
+function changeMode(){target=mode.value==='draw'?2:0;update()}
 // Orthographic projection of low-poly solids. X points forward, Z upward.
 function model(ctx,id,angle,x,y,size,t,color){
  const ca=Math.cos(angle),sa=Math.sin(angle),faces=[]
@@ -558,7 +690,7 @@ function mp4(samples,config,w,h,fps,vp9){
  const mdhd=full('mdhd',timing,u16(21956),u16(0))
  const hdlr=full('hdlr',u32(0),str('vide'),zeros(12),str('Video\0'))
  const dinf=box('dinf',full('dref',u32(1),box('url ',u32(1))))
- const codec=vp9?box('vpcC',u32(1<<24),bytes(0,41,130,1,1,1,0,0)):box('avcC',config)
+ const codec=vp9?box('vpcC',u32(1<<24),bytes(0,w===3840?51:41,130,1,1,1,0,0)):box('avcC',config)
  const entry=box(vp9?'vp09':'avc1',zeros(6),u16(1),zeros(16),u16(w),u16(h),u32(72<<16),u32(72<<16),u32(0),u16(1),zeros(32),u16(24),u16(65535),codec)
  const keys=samples.flatMap((s,i)=>s.key?[u32(i+1)]:[])
  const table=box('stbl',full('stsd',u32(1),entry),full('stts',u32(1),u32(n),u32(1)),full('stss',u32(keys.length),...keys),full('stsc',u32(1),u32(1),u32(n),u32(1)),full('stsz',u32(0),u32(n),...samples.map(s=>u32(s.data.length))),full('stco',u32(1),u32(ftyp.length+8)))
@@ -570,8 +702,8 @@ async function encode(canvas,seconds,draw,signal){
  const {width,height}=canvas,fps=24,total=Math.round(seconds*fps)
  if(!window.VideoEncoder)throw Error('Hãy dùng Chrome hoặc Edge mới qua HTTPS để xuất MP4.')
  let options,vp9=false
- for(const codec of ['avc1.420028','vp09.00.41.08']){
-  const cfg={codec,width,height,framerate:fps,bitrate:width>1500?8500000:5000000,latencyMode:'realtime'}
+ for(const codec of (width===3840?['avc1.420033','vp09.00.51.08']:['avc1.420028','vp09.00.41.08'])){
+  const cfg={codec,width,height,framerate:fps,bitrate:width===3840?30000000:width>1500?8500000:5000000,latencyMode:'realtime'}
   if(codec.startsWith('avc'))cfg.avc={format:'avc'}
   if((await VideoEncoder.isConfigSupported(cfg)).supported){options=cfg;vp9=!cfg.avc;break}
  }
@@ -591,9 +723,9 @@ async function encode(canvas,seconds,draw,signal){
    draw(i/(total-1))
    const v=new VideoFrame(canvas,{timestamp:Math.round(i*1e6/fps),duration:Math.round(1e6/fps)})
    try{encoder.encode(v,{keyFrame:i%(2*fps)===0})}finally{v.close()}
-   if(i%6===0||encoder.encodeQueueSize>6){
+   if(i%(width===3840?2:6)===0||encoder.encodeQueueSize>(width===3840?2:6)){
     $('status').textContent='Đang xuất MP4 · '+Math.floor(i*100/total)+'%'
-    do{await new Promise(r=>setTimeout(r,5));signal.throwIfAborted()}while(encoder.encodeQueueSize>6&&!problem)
+    do{await new Promise(r=>setTimeout(r,5));signal.throwIfAborted()}while(encoder.encodeQueueSize>(width===3840?2:6)&&!problem)
    }
   }
   await encoder.flush()
@@ -601,95 +733,216 @@ async function encode(canvas,seconds,draw,signal){
   return {blob:mp4(samples,config,width,height,fps,vp9),codec:vp9?'VP9':'H.264'}
  }finally{if(encoder.state!=='closed')encoder.close()}
 }
-function paintRide(angle){
- const canvas=ride.getElement().firstChild,c=canvas.getContext('2d')
- c.clearRect(0,0,192,192)
- model(c,vehicle,angle,96,96,146,progress,$('color').value)
+function surface(w,h){
+ const c=document.createElement('canvas');c.width=w;c.height=h;return c
 }
-function position(t){
- const dist=t*lengths.at(-1)
- let lo=1,hi=path.length-1
- while(lo<hi){const mid=(lo+hi)>>1;if(lengths[mid]<dist)lo=mid+1;else hi=mid}
- const i=lo,f=(dist-lengths[i-1])/(lengths[i]-lengths[i-1]||1)
- const a=path[i-1],b=path[i],p=a.map((v,j)=>v+(b[j]-v)*f)
- const d=map.project(b,17).subtract(map.project(a,17))
- return {p,i,angle:Math.atan2(d.y,d.x)}
-}
-async function scene(canvas,signal){
- const w=canvas.width,h=canvas.height,s=h/720
- const bg=document.createElement('canvas');bg.width=w;bg.height=h
- const c=bg.getContext('2d'),g=canvas.getContext('2d')
- let z=19,bounds
- for(z=18;z>=0;z--){
-  bounds=L.bounds(path.map(p=>map.project(p,z)))
-  const size=bounds.getSize()
-  if(size.x<=w-340*s&&size.y<=h-260*s)break
- }
- const origin=bounds.getCenter().subtract([w/2,h/2+18*s])
- const xy=p=>map.project(p,z).subtract(origin)
- const points=path.map(xy)
- async function tile(x,y){
-  if(y<0||y>=2**z)return
-  const img=new Image();img.crossOrigin='anonymous'
-  const u=(x%2**z+2**z)%2**z
-  img.src=L.Util.template(tedp(),{z,x:u,y})
-  try{await img.decode()}catch{throw Error('Thiếu ảnh bản đồ. Hãy kiểm tra mạng và thử lại.')}
-  signal.throwIfAborted()
-  c.drawImage(img,Math.round(256*x-origin.x),Math.round(256*y-origin.y),256,256)
- }
- c.fillStyle=dark?'#192635':'#b4dae9';c.fillRect(0,0,w,h)
- let vector=usingVF
- if(vector){
-  try{await captureVF(c,w,h,map.unproject(bounds.getCenter().add([0,18*s]),z),z,signal)}catch(e){
+async function mosaic(ctx,w,h,z,origin,dem,signal){
+ const level=z
+ const scale=2**(z-level),size=256*scale
+ const jobs=[]
+ for(let x=Math.floor(origin.x/size);x<Math.ceil((origin.x+w)/size);x++)
+ for(let y=Math.floor(origin.y/size);y<Math.ceil((origin.y+h)/size);y++)jobs.push([x,y])
+ const root='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/'
+ const total=jobs.length
+ let done=0
+ async function worker(){
+  while(jobs.length){
    signal.throwIfAborted()
-   vector=false
-   $('status').textContent='Đang chuyển sang nền Vietflex TEDP…'
+   const [x,y]=jobs.pop()
+   const url=dem?root+level+'/'+x+'/'+y+'.png':L.Util.template(tedp(),{x,y,z})
+   let img
+   for(let attempt=0;attempt<2;attempt++){
+    try{
+     const r=await fetch(url,{signal:AbortSignal.any([signal,AbortSignal.timeout(12000)])})
+     if(!r.ok)throw Error()
+     img=await createImageBitmap(await r.blob());break
+    }catch(e){
+     signal.throwIfAborted()
+     if(attempt)throw Error(dem?'Thiếu dữ liệu độ cao. Thử lại hoặc tắt Địa hình 3D.':'Chưa tải đủ ảnh Vietflex. Hãy thử lại.')
+    }
+   }
+   ctx.drawImage(img,x*size-origin.x,y*size-origin.y,size,size);img.close()
+   const progressLabel=(dem?'Đang tải độ cao':'Đang tải nền Vietflex')+' · '+(++done)+' / '+total
+   if(!signal.aborted)$(signal===previewJob?.signal?'busy':'status').textContent=progressLabel
   }
  }
+ await Promise.all(Array.from({length:6},worker))
+}
+// Orthographic height field. Decode Terrarium before interpolation to avoid RGB carry artifacts.
+async function terrainImage(texture,z,origin,signal){
+ const {width:w,height:h}=texture
+ const step=2**(z-Math.min(14,Math.max(4,z-1)))
+ const dw=Math.ceil(w/step)+1,dh=Math.ceil(h/step)+1
+ const dem=surface(dw,dh),dc=dem.getContext('2d',{willReadFrequently:true})
+ await mosaic(dc,dw,dh,z-Math.log2(step),origin.divideBy(step).floor(),true,signal)
+ const rgb=dc.getImageData(0,0,dw,dh).data
+ const heights=new Float32Array(dw*dh)
+ let peak=1
+ for(let i=0;i<heights.length;i++){
+  const v=Math.max(0,rgb[i*4]*256+rgb[i*4+1]+rgb[i*4+2]/256-32768)
+  heights[i]=v;peak=Math.max(peak,v)
+ }
+ dem.width=1
+ const dx=origin.x/step-Math.floor(origin.x/step),dy=origin.y/step-Math.floor(origin.y/step)
+ const meters=156543*Math.cos(map.unproject(origin.add([w/2,h/2]),z).lat*Math.PI/180)/2**z
+ const strength=Math.min(.109*h/peak,Math.max(.85/meters,.024*h/1000))*Number($('relief').value)
+ function high(x,y){
+  const u=Math.min(dw-1.001,Math.max(0,x/step+dx)),v=Math.min(dh-1.001,Math.max(0,y/step+dy))
+  const a=u|0,b=v|0,i=b*dw+a,r=u-a,s=v-b
+  return ((heights[i]*(1-r)+heights[i+1]*r)*(1-s)+(heights[i+dw]*(1-r)+heights[i+dw+1]*r)*s)*strength
+ }
+ const ctx=texture.getContext('2d'),src=ctx.getImageData(0,0,w,h).data
+ const oh=Math.floor(.74*h),out=surface(w,oh),c=out.getContext('2d'),im=c.createImageData(w,oh),dst=im.data
+ const prev=new Int32Array(w);prev.fill(-1)
+ const projectY=(x,y)=>y*.74-high(x,y)
+ // Back to front scan conversion fills visible cliff faces and hides terrain behind ridges.
+ for(let y=0;y<h;y++){
+  if(y%256===0){signal.throwIfAborted();await new Promise(r=>setTimeout(r,0))}
+  let west=high(0,y)
+  for(let x=0;x<w;x++){
+   const height=high(x,y),px=(y*w+x)*4
+   const py=Math.round(.74*y-height)
+   const light=Math.min(1.22,Math.max(.46,1+(height-west)*.48+(height-high(x,y-1))*.38))
+   west=height
+   for(let j=Math.max(0,Math.min(py,prev[x]+1));j<=py&&j<oh;j++){
+    const k=(j*w+x)*4
+    dst[k]=src[px]*light;dst[k+1]=src[px+1]*light;dst[k+2]=src[px+2]*light;dst[k+3]=255
+   }
+   prev[x]=py
+  }
+ }
+ // Extend only the near edge, outside the framed route.
+ for(let x=0;x<w;x++)for(let y=Math.max(1,prev[x]+1);y<oh;y++){
+  const i=(w*y+x)*4
+  for(let k=0;k<4;k++)dst[i+k]=dst[i+k-4*w]
+ }
+ c.putImageData(im,0,0);texture.width=1
+ return {image:out,projectY}
+}
+async function scene(canvas,signal){
+ const terrain=$('terrain').checked,follow=$('follow').checked
+ const W=canvas.width,H=canvas.height
+ const w=W,h=Math.ceil(H*(terrain?1.62:1.04))
+ const texture=surface(w,h),ctx=texture.getContext('2d',{willReadFrequently:terrain})
+ const g=canvas.getContext('2d'),s=H/720
+ let z=18,bounds
+ for(;z>3;z--){
+  bounds=L.bounds(path.map(p=>map.project(p,z)))
+  const size=bounds.getSize()
+  if(size.x<=w*.73&&size.y<=h*(terrain?.48:.62))break
+ }
+ const origin=bounds.getCenter().subtract([w/2,h*(terrain?.51:.49)]).round()
+ const center=map.unproject(origin.add([w/2,h/2]),z)
+ ctx.fillStyle=dark?'#1e3340':'#dbe9ec';ctx.fillRect(0,0,w,h)
+ let vector=usingVF&&h<=4096
+ if(vector){
+  try{await captureVF(ctx,w,h,center,z,signal)}
+  catch{signal.throwIfAborted();vector=false}
+ }
  if(!vector){
- const jobs=[]
- for(let x=Math.floor(origin.x/256);x<Math.ceil((origin.x+w)/256);x++)
- for(let y=Math.floor(origin.y/256);y<Math.ceil((origin.y+h)/256);y++)jobs.push(tile(x,y))
- if(dark)c.filter=nightFilter
- await Promise.all(jobs)
- c.filter="none"
+  if(dark)ctx.filter=nightFilter
+  await mosaic(ctx,w,h,z,origin,false,signal)
+  ctx.filter='none'
  }
- function line(ctx,i,p,color,width,dash){
-  ctx.beginPath();ctx.lineJoin=ctx.lineCap='round'
-  ctx.setLineDash(dash?[6*s,12*s]:[])
-  for(let k=0;k<i;k++)ctx.lineTo(points[k].x,points[k].y)
-  ctx.lineTo(p.x,p.y);ctx.strokeStyle=color;ctx.lineWidth=width*s;ctx.stroke()
+ let image=texture,projectY=(x,y)=>y
+ if(terrain){
+  $(signal===previewJob?.signal?'busy':'status').textContent='Đang dựng địa hình 3D…'
+  ;({image,projectY}=await terrainImage(texture,z,origin,signal))
  }
- line(c,points.length-1,points.at(-1),'white',10)
- line(c,points.length-1,points.at(-1),'#00826c',6,true)
- function tag(text,x,y,fill,font){
-  c.font='bold '+font*s+'px system-ui'
-  const width=Math.min(c.measureText(text).width+28*s,w*.44)
-  x=Math.min(w-width/2-8,Math.max(width/2+8,x))
-  c.fillStyle=fill;c.beginPath();c.roundRect(x-width/2,y-21*s,width,42*s,12*s);c.fill()
-  c.textAlign='center';c.textBaseline='middle';c.fillStyle='white';c.fillText(text,x,y,width-22*s)
+ function pixel(p){
+  const q=map.project(p,z).subtract(origin)
+  return [q.x,projectY(q.x,q.y)]
  }
- ends.forEach(([name],i)=>{
-  const {x,y}=i?points.at(-1):points[0],color=i?'#bd401c':'#006a59'
-  c.fillStyle=color;c.beginPath();c.arc(x,y,11*s,0,7);c.fill()
-  tag((i?'B  ·  ':'A  ·  ')+name,x,y+(i===Number(points[0].y>points.at(-1).y)?-60:60)*s,color,19)
+ const coords=path.map(pixel)
+ const base=image.getContext('2d')
+ // Densify long segments so lines and vehicles follow the same elevation surface.
+ const strips=segments.map(seg=>{
+  const line=new Path2D()
+  let last=coords[seg.start];line.moveTo(...last)
+  for(let i=seg.start+1;i<=seg.end;i++){
+   const next=coords[i],steps=Math.ceil(Math.hypot(next[0]-last[0],next[1]-last[1])/(3*s))
+   for(let j=1;j<steps;j++)line.lineTo(...pixel(path[i-1].map((v,k)=>v+(path[i][k]-v)*j/steps)))
+   line.lineTo(...next);last=next
+  }
+  return line
  })
- tag(choices[vehicle][1]+'   ·   '+$('km').textContent,w/2,39*s,'#162d39',19)
- c.fillStyle='#fff';c.fillRect(0,h-32*s,w,32*s);c.fillStyle='#162d39';c.font='bold '+15*s+'px system-ui'
- c.textAlign='left';c.fillText('Mình đi đâu?  ·  Long Ngo',18*s,h-16*s)
- c.textAlign='right';c.fillText((vector?'Vietflex OpenMap · OpenFreeMap · © OpenMapTiles':'Vietflex OpenMap · TEDP')+(vector?' · © OpenStreetMap contributors · openstreetmap.org/copyright':' · tedp.vn'),w-18*s,h-16*s,w*.76)
+ base.lineCap=base.lineJoin='round'
+ strips.forEach((line,i)=>{
+  base.strokeStyle='#ffffffed';base.lineWidth=7*s;base.stroke(line)
+  base.strokeStyle=segments[i].part.color;base.lineWidth=4*s;base.stroke(line)
+ })
+ const pins=[coords[0],...segments.map(seg=>coords[seg.end])]
+ const credit=(vector?'Vietflex · OpenFreeMap · © OpenMapTiles · © OpenStreetMap':'Vietflex OpenMap · TEDP')+(terrain?'  |  DEM © Mapzen · AWS Terrain Tiles':'')
+ const text=(label,x,y,max,font,color,align='center')=>{
+  g.font='600 '+font*s+'px "Be Vietnam Pro",sans-serif';g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.fillText(label,x,y,max)
+ }
+ const clamp=(x,min,max)=>Math.max(min,Math.min(max,x))
+ function cameraPoint(t){
+  const p=pixel(position(clamp(t,0,1)).p)
+  return p
+ }
  return t=>{
-  const {p,i,angle}=position(t),v=xy(p)
-  g.drawImage(bg,0,0);line(g,i,v,'#007361',6)
-  model(g,vehicle,angle,v.x,v.y,91*s,t,$('color').value)
+  const {p,angle,n,part}=position(t),[px,py]=pixel(p)
+  const ramp=Math.min(1,t*9,(1-t)*9),zoom=1+(follow?1.35*ramp*ramp*(3-2*ramp):0)
+  const cw=W/zoom,ch=H/zoom
+  const before=cameraPoint(t-.009),after=cameraPoint(t+.013)
+  const cx=clamp((px*2+before[0]+after[0])/4,cw/2,w-cw/2)
+  const cy=clamp((py*2+before[1]+after[1])/4,ch/2,Math.max(ch/2,image.height-ch/2-(terrain?H*.14:0)))
+  const left=cx-cw/2,top=cy-ch/2
+  const X=x=>(x-left)*zoom,Y=y=>(y-top)*zoom
+  g.drawImage(image,left,top,cw,ch,0,0,W,H)
+  for(const [i,[u,v]] of pins.entries()){
+   const x=X(u),y=Y(v)
+   if(x<0||x>W||y<0||y>H)continue
+   g.fillStyle='#123840';g.strokeStyle='white';g.lineWidth=2*s
+   g.beginPath();g.arc(x,y,13*s,0,Math.PI*2);g.fill();g.stroke()
+   text(String(i+1),x,y,21*s,13,'white')
+   if(i===n||i===n+1){
+    const ly=y+(y<125*s?36:-35)*s
+    g.font='600 '+15*s+'px "Be Vietnam Pro",sans-serif'
+    const width=Math.min(225*s,g.measureText(stops[i][0]).width+24*s)
+    const lx=clamp(x,width/2+5,W-width/2-5)
+    g.fillStyle='#ffffffef';g.beginPath();g.roundRect(lx-width/2,ly-15*s,width,30*s,9*s);g.fill()
+    text(stops[i][0],lx,ly,width-12*s,15,'#163a41')
+   }
+  }
+  model(g,part.id,angle,X(px),Y(py),88*s,t,part.color)
+  g.fillStyle='#102e39ed';g.beginPath();g.roundRect(W*.22,16*s,W*.56,45*s,15*s);g.fill()
+  text((n+1)+' / '+legs.length+'   ·   '+stops[n][0]+' → '+stops[n+1][0]+'   ·   '+choices[part.id][1],W/2,39*s,W*.53,19,'white')
+  g.fillStyle='#fff';g.fillRect(0,H-30*s,W,30*s)
+  g.fillStyle=part.color;g.fillRect(0,H-33*s,W*t,3*s)
+  text('Mình đi đâu?  ·  Long Ngo',15*s,H-15*s,W*.24,14,'#153745','left')
+  text(credit,W-15*s,H-15*s,W*.72,13,'#153745','right')
  }
 }
+function leaveCinema(){
+ previewJob?.abort();previewJob=null;previewDraw=null
+ $('cinema').hidden=true;$('screen').width=1
+}
+async function showCinema(){
+ if(!path.length)return
+ stop();leaveCinema()
+ const job=previewJob=new AbortController(),canvas=$('screen')
+ $('cinema').hidden=false;$('busy').hidden=false;$('busy').textContent='Đang chuẩn bị bản đồ…'
+ canvas.width=1280;canvas.height=720
+ try{
+  const draw=await scene(canvas,job.signal)
+  if(job.signal.aborted)return
+  previewDraw=draw;$('busy').hidden=true;render(0);play.click()
+ }catch(e){
+  if(!job.signal.aborted){$('busy').textContent=e.message;job.abort()}
+ }
+}
+$('watch').onclick=showCinema
+$('back').onclick=()=>{stop();leaveCinema();fit()}
+$('terrain').onchange=()=>{$('relief').disabled=!$('terrain').checked;stop();leaveCinema()}
+$('relief').onchange=$('follow').onchange=()=>{stop();leaveCinema()}
 let videoURL
-$('color').oninput=()=>{if(path.length)render(progress)}
+$('color').oninput=()=>{stop();leaveCinema();getLeg().color=$('color').value;if(path.length)render(progress)}
 $('duration').onchange=()=>render(progress)
 $('export').onclick=async()=>{
  if(!path.length)return
- stop()
+ stop();leaveCinema()
  const control=new AbortController(),dlg=$('dialog'),status=$('status'),link=$('download')
  dlg.showModal();$('close').textContent='Hủy';link.hidden=true
  const movie=$('movie');movie.pause();movie.removeAttribute('src');movie.hidden=true;$('preview').hidden=false
@@ -698,21 +951,21 @@ $('export').onclick=async()=>{
  dlg.oncancel=e=>{e.preventDefault();$('close').click()}
  const canvas=$('preview');canvas.height=Number($('quality').value);canvas.width=canvas.height*16/9
  status.textContent='Đang tải nền bản đồ…'
- const timer=setTimeout(()=>control.abort('timeout'),30000)
+ const timer=setTimeout(()=>control.abort('timeout'),180000)
  try{
   const draw=await Promise.race([scene(canvas,control.signal),new Promise((_,reject)=>control.signal.addEventListener('abort',()=>reject(control.signal.reason),{once:true}))])
   clearTimeout(timer)
   const seconds=Number($('duration').value)/Number($('speed').value)
   const {blob,codec}=await encode(canvas,seconds,draw,control.signal)
   control.signal.throwIfAborted()
-  videoURL=URL.createObjectURL(blob);link.href=videoURL;link.hidden=false
+  link.download='minhdidau-'+canvas.height+'p.mp4';videoURL=URL.createObjectURL(blob);link.href=videoURL;link.hidden=false
   movie.src=videoURL;movie.hidden=false;canvas.hidden=true
-  status.textContent='MP4 · '+codec+' · '+seconds+' giây · '+(blob.size/1e6).toFixed(1)+' MB'
+  status.textContent=canvas.width+' × '+canvas.height+' · MP4 · '+codec+' · '+seconds+' giây · '+(blob.size/1e6).toFixed(1)+' MB'
  }catch(e){
   if(control.signal.aborted&&control.signal.reason!=='timeout'){dlg.close();return}
-  status.textContent=control.signal.aborted?'Tải bản đồ quá lâu. Hãy thử lại.':e.message||'Chưa xuất được video.'
+  status.textContent=control.signal.aborted?'Tải bản đồ quá lâu. Hãy thử lại.':e.message||'Chưa xuất được video.';control.abort()
  }finally{
-  clearTimeout(timer);$('close').textContent='Đóng';$('close').onclick=()=>{movie.pause();dlg.close()}
+  clearTimeout(timer);$('close').textContent='Đóng';$('close').onclick=()=>{movie.pause();canvas.width=1;dlg.close()}
  }
 }
 
@@ -729,16 +982,18 @@ choices.forEach(([icon,name,profile],i)=>{
 map.on('click',e=>{
  const {lat,lng}=e.latlng.wrap(),p=[lat,lng]
  if(!vietnam(p))return rejectPoint()
+ if(adding)return addStop([label(p),...p])
  if(target===2){via.push(p);update(false)}
  else {
  const i=target;ends[i]=[label(p),...p];resetSearch()
  target=mode.value==='draw'?2:1-i;update(false)
  }
 })
-$('swap').onclick=()=>{ends.reverse();via.reverse();resetSearch();changeMode()}
+$('swap').onclick=()=>{stops.reverse();legs.reverse();for(const l of legs)l.via.reverse();loadLeg(legs.length-1-active,true)}
 $('undo').onclick=()=>{via.pop();update(false)}
 $('clear').onclick=()=>{via=[];update(false)}
 $('retry').onclick=()=>update()
+$('quality').onchange=()=>$('advice').hidden=$('quality').value!=='2160'
 mode.onchange=changeMode
-update()
+loadLeg(0,true)
 </script></html>
