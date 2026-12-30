@@ -1,5 +1,34 @@
 <!doctype html>
+<!-- Original application code
+MIT License
+
+Copyright (c) 2026 Long Ngo
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 <html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Long Ngo">
+<meta name="theme-color" content="#006a59">
+<meta name="description" content="Chọn điểm đến tại Việt Nam, dựng hành trình 3D và xuất video MP4 ngay trên trình duyệt. Phát triển bởi Long Ngo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <title>Mình đi đâu? 3D · Hoạt ảnh hành trình</title>
 <style>.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:transparent}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg,.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer,.leaflet-container .leaflet-tile{max-width:none !important;max-height:none !important}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,0.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:url(#default#VML);display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-tile{will-change:opacity}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity 0.2s linear;-moz-transition:opacity 0.2s linear;transition:opacity 0.2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}.leaflet-zoom-anim .leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform 0.25s cubic-bezier(0, 0, 0.25, 1);-moz-transition:-moz-transform 0.25s cubic-bezier(0, 0, 0.25, 1);transition:transform 0.25s cubic-bezier(0, 0, 0.25, 1)}.leaflet-zoom-anim .leaflet-tile,.leaflet-pan-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-popup-pane,.leaflet-control{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-image-layer,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-marker-icon.leaflet-interactive,.leaflet-image-layer.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline:0}.leaflet-container a{color:#0078A8}.leaflet-container a.leaflet-active{outline:2px solid orange}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,0.5)}.leaflet-container{font:12px/1.5 "Helvetica Neue", Arial, Helvetica, sans-serif}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,0.65);border-radius:4px}.leaflet-bar a,.leaflet-bar a:hover{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:black}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:hover{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console', Monaco, monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,0.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:url(images/layers.png);width:36px;height:36px}.leaflet-retina .leaflet-control-layers-toggle{background-image:url(images/layers-2x.png);background-size:26px 26px}.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:url(images/marker-icon.png)}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,0.7);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:hover{text-decoration:underline}.leaflet-container .leaflet-control-attribution,.leaflet-container .leaflet-control-scale{font-size:11px}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;font-size:11px;white-space:nowrap;overflow:hidden;-moz-box-sizing:border-box;box-sizing:border-box;background:#fff;background:rgba(255,255,255,0.5)}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers,.leaflet-touch .leaflet-bar{box-shadow:none}.leaflet-touch .leaflet-control-layers,.leaflet-touch .leaflet-bar{border:2px solid rgba(0,0,0,0.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 19px;line-height:1.4}.leaflet-popup-content p{margin:18px 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:white;color:#333;box-shadow:0 3px 14px rgba(0,0,0,0.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;padding:4px 4px 0 0;border:none;text-align:center;width:18px;height:14px;font:16px/14px Tahoma, Verdana, sans-serif;color:#c3c3c3;text-decoration:none;font-weight:bold;background:transparent}.leaflet-container a.leaflet-popup-close-button:hover{color:#999}.leaflet-popup-scrolled{overflow:auto;border-bottom:1px solid #ddd;border-top:1px solid #ddd}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 auto;-ms-filter:"progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";filter:progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)}.leaflet-oldie .leaflet-popup-tip-container{margin-top:-1px}.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,0.4)}.leaflet-tooltip.leaflet-clickable{cursor:pointer;pointer-events:auto}.leaflet-tooltip-top:before,.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{position:absolute;pointer-events:none;border:6px solid transparent;background:transparent;content:""}.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}.leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}
 
@@ -36,9 +65,66 @@ output{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #vehicles canvas{width:66px;height:51px;display:block;margin:auto}
 #vehicles button{padding:2px 0 7px}header{margin-bottom:16px}h2{margin-top:14px}#summary{margin-top:12px}
 @media(max-width:740px){#export{top:8px;right:51px;padding:10px;font-size:13px}.floating button{font-size:12px;padding:6px}.floating{gap:0}.ride canvas{width:70px!important;height:70px!important;margin:13px}}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;background:#f8faf9}
+aside{background:white;padding:20px 22px;scrollbar-width:thin;overscroll-behavior:contain}
+main{background:#dce8ed;overflow:hidden}
+#vf{position:absolute;inset:0;visibility:hidden;pointer-events:none}
+#vf canvas{position:absolute;left:0;top:0}
+#map{background:transparent}
+#map .leaflet-control-attribution{font:11px/1.45 "Be Vietnam Pro",sans-serif;max-width:100%;white-space:normal}
+#map .leaflet-bottom{max-width:100%}
+#map .leaflet-control-zoom{margin:14px 14px 0 0;border-radius:12px;overflow:hidden;border:0;box-shadow:0 3px 14px #15384b20}
+#map .leaflet-control-zoom a{width:38px;height:38px;line-height:38px}
+#map .tag,.town,.pin{font-family:"Be Vietnam Pro",sans-serif}
+header{font-size:23px;margin:0 0 17px}
+header strong{display:block}header small{font-size:12px;font-weight:500;letter-spacing:0;color:#397166;display:block;margin-top:3px}
+h2{font-size:15px}.field input{font-size:16px}.field{padding:3px;margin:7px 0}
+#hint,#note{font-size:13px}#vehicles button{font-size:13px}
+#summary{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px}
+#note,#retry{grid-column:1/-1;margin:4px 0 0}
+#km{font-size:19px;margin:0}
+#export{top:14px;right:65px;min-height:44px}
+.floating{top:14px;left:14px;padding:3px;gap:0}
+.floating button{min-height:38px;padding:7px 11px;font-size:13px}
+.credit{font-size:12px;text-align:center;color:#516464;margin:16px 0 0}
+.credit a{color:#006a59;text-decoration:none;font-weight:600}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #118bcf;outline-offset:2px}
+button,a,input,select{touch-action:manipulation}
+dialog{max-height:94dvh;overflow:auto}video,#preview{max-height:60dvh;object-fit:contain}
+footer{bottom:36px}
+#warning{bottom:116px}
+@media(min-width:741px) and (max-width:990px){body{grid-template-columns:320px 1fr}aside{padding:16px}.floating button{padding:7px}#export{padding:10px}.floating button,#export{font-size:12px}}
+@media(max-width:740px){
+ body{height:100dvh;overflow:hidden}
+ main{height:48dvh;min-height:245px}
+ aside{border-radius:20px 20px 0 0;margin-top:-6px;padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
+ header{font-size:19px;margin-bottom:10px;letter-spacing:-.5px}
+ header small{font-size:11px}
+ .floating{top:8px;left:6px}.floating button{font-size:12px;padding:5px 7px;min-height:34px}
+ #export{top:8px;right:49px;min-height:40px;font-size:12px;padding:8px}
+ #map .leaflet-control-zoom{margin:8px 6px 0 0}
+ #map .leaflet-control-zoom a{width:35px;height:35px;line-height:35px}
+ #map .leaflet-control-attribution{font-size:10px;padding-bottom:6px}
+ footer{bottom:38px;padding:5px;width:96%}
+ footer select{width:70px;padding:8px 5px;font-size:13px}
+ output{font-size:12px}#warning{bottom:95px}
+ #map .tag{max-width:135px;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-height:520px) and (orientation:landscape){
+ body{display:grid;grid-template-columns:min(40vw,300px) 1fr;height:100dvh}
+ aside{order:0;margin:0;border-radius:0;padding:10px}
+ main{order:1;height:100dvh;min-height:0}
+ header{font-size:17px}header small{font-size:10px}
+ .floating button{padding:4px 6px}#export{padding:6px}
+ #vehicles button{font-size:11px}#vehicles canvas{width:54px;height:42px}
+ .options select{font-size:12px;padding-left:5px}
+}
+@media(max-width:355px){.floating button{padding:4px;font-size:11px}#export{padding:6px;font-size:11px}}
+#map .leaflet-tile-pane{transition:filter .15s}
+@media(max-width:380px){.floating button{padding:5px;font-size:11px}}
 </style>
 <aside>
-<header><svg width="42" height="42" viewBox="0 0 26 26" fill="none" stroke="white" stroke-width="2.4"><circle cx="5" cy="21" r="3"/><path d="M8 21h10a4 4 0 0 0 0-8H7a4 4 0 0 1 0-8h10"/><circle cx="20" cy="5" r="3" fill="#ffbc62"/></svg>Mình đi đâu?</header>
+<header><svg width="42" height="42" viewBox="0 0 26 26" fill="none" stroke="white" stroke-width="2.4"><circle cx="5" cy="21" r="3"/><path d="M8 21h10a4 4 0 0 0 0-8H7a4 4 0 0 1 0-8h10"/><circle cx="20" cy="5" r="3" fill="#ffbc62"/></svg><div><strong>Mình đi đâu? 3D</strong><small>Việt Nam · <span id="provider">Đang tải bản đồ…</span></small></div></header>
 <div class="row"><b>Hành trình</b><button class="link" id="swap">Đảo chiều</button></div>
 <div id="fields"></div><div id="results"></div>
 <div id="hint" role="status">Chạm bản đồ để đặt điểm đi, sau đó đặt điểm đến.</div>
@@ -48,14 +134,17 @@ output{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div id="edit" hidden><button class="link" id="undo">Bỏ điểm cuối vừa thêm</button><button class="link" id="clear">Xóa điểm qua</button></div>
 <div class="row options"><label>Thời lượng<select id="duration"><option value="6">6 giây</option><option value="12" selected>12 giây</option><option value="24">24 giây</option></select></label><label>Video MP4<select id="quality"><option value="720">HD 720p</option><option value="1080">Full HD 1080p</option></select></label></div>
 <div id="summary"><small>Độ dài tuyến</small><b id="km"></b><div id="note" role="status"></div><button id="retry" hidden>Thử lại</button></div>
+<div class="credit">Phát triển bởi <a href="https://github.com/adminvsrm">Long Ngo</a> · <a href="https://github.com/adminvsrm/minhdidau/blob/main/LICENSE">MIT</a></div>
 </aside>
-<main><div id="map"></div>
-<div class="floating"><button id="fit">Vừa tuyến</button><button id="layer">Bản đồ tối</button></div>
+<main><div id="vf" aria-hidden="true"></div><div id="map" aria-label="Bản đồ hành trình Việt Nam"></div>
+<div class="floating"><button id="country">Việt Nam</button><button id="fit">Vừa tuyến</button><button id="layer">Bản đồ tối</button></div>
 <div id="warning" hidden>Sơ đồ minh họa · Không tải được bản đồ</div>
 <button id="export">Xuất MP4</button>
 <dialog id="dialog"><canvas id="preview"></canvas><video id="movie" controls playsinline hidden style="width:100%;border-radius:12px"></video><div id="status" role="status"></div><div class="row"><button id="close">Hủy</button><a id="download" download="minhdidau-3D.mp4" hidden>Tải MP4</a></div></dialog>
 <footer><button id="play" aria-label="Phát">▶</button><input type="range" aria-label="Vị trí phát" id="seek" min="0" max="1000" value="0"><output id="time"></output><select id="speed" aria-label="Tốc độ phát"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></footer>
 </main>
+<script defer src="https://vietflexmap.github.io/openmap/plugins/basemaps.js"></script>
+<script defer src="https://vietflexmap.github.io/openmap/dist/vietflex.js"></script>
 <script>/*!Copyright 2010-2011 CloudMade, 2010-2022 Vladimir Agafonkin
 License: BSD-2-clause
  All rights reserved.
@@ -91,27 +180,121 @@ const $=id=>document.getElementById(id), mode=$('mode'), play=$('play')
 const cities=[['TP. Hồ Chí Minh',10.7769,106.7009],['Đà Nẵng',16.0678,108.2208],['Hà Nội',21.0285,105.8542],['Bến Tre',10.243,106.375],['Vĩnh Long',10.253,105.972],['Cần Thơ',10.046,105.747],['Đà Lạt',11.94,108.44],['Nha Trang',12.24,109.19],['Huế',16.46,107.59],['Phú Quốc',10.22,103.96],['Vũng Tàu',10.35,107.08],['Hội An',15.88,108.33],['Hải Phòng',20.86,106.68],['Cà Mau',9.18,105.15],['Quy Nhơn',13.77,109.22],['Phan Thiết',10.93,108.1]]
 const choices=[['🚗','Ô tô','car'],['🏍️','Xe máy'],['🚌','Xe buýt'],['🚲','Xe đạp','bike'],['🚶','Đi bộ','foot'],['✈️','Máy bay'],['🚆','Tàu hỏa'],['⛵','Thuyền'],['🚙','Xe SUV','car']]
 let ends=cities.slice(0,2), vehicle=5, via=[], target=0, dark=false, tiles
-const map=L.map('map',{zoomControl:false,maxZoom:19,minZoom:2,worldCopyJump:true})
+const map=L.map('map',{zoomControl:false,maxZoom:19,minZoom:4,maxBounds:[[5.5,100.4],[24.8,118.5]],maxBoundsViscosity:1,zoomAnimation:false,markerZoomAnimation:false})
 L.control.zoom({position:'topright'}).addTo(map)
 const base=L.layerGroup(), marks=L.layerGroup().addTo(map)
-function background(){
+// Natural Earth 1:50m, public domain. Approximate UI filter only.
+const rings=[[[104.063965,10.39082],[104.083008,10.341113],[104.075781,10.224854],[104.036816,10.110742],[104.04834,10.061035],[104.018457,10.029199],[103.952148,10.24292],[103.867969,10.3354],[103.849512,10.371094],[103.898438,10.368506],[103.98584,10.426953],[104.027734,10.428369],[104.063965,10.39082]],[[107.972656,21.507959],[107.925781,21.498926],[107.809082,21.497119],[107.707227,21.405859],[107.636719,21.368066],[107.526953,21.33623],[107.409961,21.284814],[107.376172,21.194141],[107.37334,21.128467],[107.354297,21.055176],[107.164746,20.94873],[107.111719,20.95957],[107.075195,20.999268],[107.019238,20.991211],[106.981445,20.971387],[106.936426,20.974072],[106.88623,20.95],[106.820605,20.95752],[106.760254,20.991113],[106.725195,20.999902],[106.683398,21.000293],[106.675488,20.960498],[106.737305,20.806152],[106.753418,20.735059],[106.550781,20.526562],[106.572852,20.392187],[106.517969,20.288867],[106.395508,20.205908],[106.165723,19.992041],[106.062207,19.987354],[105.984082,19.939062],[105.813965,19.587451],[105.812109,19.466992],[105.785352,19.378857],[105.791113,19.294189],[105.716406,19.127783],[105.639063,19.057178],[105.621777,18.966309],[105.732031,18.779297],[105.744238,18.746289],[105.808203,18.64585],[105.839258,18.57417],[105.888281,18.50249],[106.065625,18.316357],[106.144531,18.259424],[106.239551,18.220703],[106.411914,18.053174],[106.499023,17.946436],[106.459375,17.873682],[106.478906,17.71958],[106.355859,17.765039],[106.370508,17.746875],[106.516797,17.662793],[106.735742,17.367188],[106.926172,17.221387],[107.119922,17.055518],[107.180371,16.897949],[107.355078,16.79375],[107.549316,16.642578],[107.54082,16.608643],[107.593457,16.568066],[107.724121,16.487842],[107.803125,16.403076],[107.833789,16.322461],[107.882031,16.309619],[107.936328,16.329395],[107.990723,16.337109],[108.029395,16.331104],[108.087988,16.242725],[108.169727,16.163672],[108.208984,16.091064],[108.24082,16.100781],[108.267383,16.089795],[108.274023,16.029053],[108.286035,15.989063],[108.395312,15.872461],[108.447461,15.762695],[108.577832,15.584717],[108.674219,15.483594],[108.742773,15.426611],[108.821289,15.37793],[108.898242,15.180518],[108.939941,15.001465],[109.022461,14.802832],[109.084863,14.716162],[109.087012,14.552588],[109.137305,14.384131],[109.191406,14.270459],[109.207324,14.154297],[109.223926,14.09668],[109.244629,14.053418],[109.30332,13.856445],[109.288086,13.765039],[109.24707,13.854736],[109.252051,13.590527],[109.288086,13.450781],[109.271875,13.279346],[109.30957,13.219189],[109.376758,13.025488],[109.423926,12.955957],[109.42002,12.719043],[109.444922,12.599609],[109.381445,12.670752],[109.335547,12.751904],[109.274023,12.709033],[109.218945,12.645801],[109.304688,12.391162],[109.206836,12.415381],[109.215723,12.0729],[109.25625,11.992871],[109.25918,11.954541],[109.247266,11.908691],[109.220215,11.958838],[109.214551,12.010449],[109.199121,11.999023],[109.199902,11.972461],[109.167285,11.912012],[109.15752,11.837109],[109.192676,11.773438],[109.198633,11.724854],[109.173242,11.664746],[109.13252,11.601074],[109.039648,11.592676],[109.018457,11.468359],[108.986719,11.336377],[108.820801,11.31543],[108.700293,11.199268],[108.55127,11.155957],[108.418555,11.040723],[108.27168,10.934277],[108.176172,10.920166],[108.094922,10.897266],[108.001367,10.720361],[107.845117,10.700098],[107.564453,10.555469],[107.470313,10.48584],[107.384473,10.458643],[107.261523,10.398389],[107.235059,10.419873],[107.194141,10.471582],[107.087793,10.49834],[107.035742,10.556299],[107.020703,10.630957],[107.006641,10.660547],[106.983691,10.618311],[106.966113,10.440723],[106.947461,10.400342],[106.902051,10.382812],[106.812695,10.433301],[106.727344,10.535645],[106.605859,10.464941],[106.643066,10.45625],[106.698438,10.462061],[106.741211,10.444385],[106.777539,10.376123],[106.77627,10.338965],[106.757422,10.295801],[106.643555,10.288916],[106.491699,10.304102],[106.464063,10.298291],[106.602441,10.231738],[106.729004,10.193311],[106.785254,10.151172],[106.785254,10.116455],[106.71416,10.060205],[106.65918,9.991406],[106.658105,9.94873],[106.656836,9.901074],[106.595605,9.859863],[106.557324,9.868066],[106.449121,9.939648],[106.136426,10.22168],[106.183594,10.14209],[106.507422,9.82124],[106.564355,9.715625],[106.572461,9.641113],[106.53916,9.603564],[106.484082,9.559424],[106.378027,9.556104],[106.204004,9.675439],[105.925684,9.961719],[105.830957,10.000732],[106.1125,9.673584],[106.158594,9.594141],[106.206152,9.502344],[106.192578,9.447803],[106.168359,9.396729],[105.500977,9.093213],[105.401367,8.962402],[105.322266,8.801123],[105.191211,8.711328],[105.114355,8.629199],[104.891895,8.583252],[104.77041,8.597656],[104.896289,8.746631],[104.818555,8.801855],[104.814648,9.185498],[104.845215,9.606152],[104.903223,9.81626],[104.987109,9.868652],[105.092578,9.900977],[105.094922,9.945264],[105.084473,9.995703],[105.027832,10.067432],[104.96582,10.100586],[104.873242,10.114795],[104.801953,10.202734],[104.747656,10.199121],[104.663477,10.169922],[104.612695,10.207666],[104.594043,10.266895],[104.516113,10.33999],[104.426367,10.41123],[104.466992,10.422363],[104.514063,10.46333],[104.564258,10.515967],[104.689648,10.523242],[104.81543,10.520801],[104.850586,10.534473],[104.90127,10.590234],[104.983887,10.661914],[105.046387,10.70166],[105.061133,10.733789],[105.036133,10.809375],[105.022266,10.886865],[105.045703,10.911377],[105.159473,10.897559],[105.284277,10.861475],[105.314648,10.845166],[105.386523,10.940088],[105.405762,10.951611],[105.452734,10.951416],[105.576563,10.968896],[105.697754,10.994043],[105.755078,10.98999],[105.810742,10.926074],[105.85332,10.863574],[105.875195,10.858496],[105.938184,10.885156],[105.990137,10.851807],[106.098828,10.797266],[106.163965,10.794922],[106.131543,10.921973],[106.167969,11.012305],[106.160937,11.037109],[106.099512,11.078662],[105.891602,11.244824],[105.856055,11.294287],[105.860938,11.372412],[105.854004,11.487061],[105.835352,11.559131],[105.838477,11.601318],[105.851465,11.63501],[105.889844,11.648389],[105.926562,11.65293],[105.95625,11.682471],[106.006055,11.758008],[106.10293,11.75127],[106.23916,11.70835],[106.339844,11.681836],[106.399219,11.687012],[106.4125,11.697803],[106.410742,11.738379],[106.417773,11.911719],[106.413867,11.948437],[106.499609,11.965527],[106.630957,11.969189],[106.700098,11.979297],[106.764648,12.052344],[106.930664,12.07749],[107.050684,12.175879],[107.158984,12.277051],[107.212109,12.304004],[107.279688,12.321582],[107.330078,12.319043],[107.393359,12.260498],[107.445996,12.295703],[107.506445,12.364551],[107.538086,12.431787],[107.555469,12.53999],[107.543555,12.705908],[107.511523,12.835742],[107.481543,12.933105],[107.475391,13.030371],[107.545508,13.225439],[107.605469,13.437793],[107.593945,13.52168],[107.528613,13.654199],[107.462305,13.815625],[107.389453,13.993018],[107.362109,14.019482],[107.342578,14.068896],[107.331445,14.126611],[107.360352,14.307861],[107.364453,14.368701],[107.448438,14.451221],[107.493164,14.545752],[107.535254,14.649951],[107.519434,14.705078],[107.51377,14.817383],[107.524512,14.871826],[107.504687,14.915918],[107.480371,14.979883],[107.496289,15.021436],[107.555273,15.057031],[107.589648,15.118457],[107.633691,15.189844],[107.653125,15.255225],[107.62168,15.309863],[107.564258,15.391602],[107.45957,15.46582],[107.33877,15.560498],[107.279395,15.618701],[107.232617,15.678076],[107.189551,15.747266],[107.165918,15.80249],[107.188867,15.838623],[107.360645,15.921729],[107.391992,15.95166],[107.410156,15.997852],[107.396387,16.043018],[107.350098,16.067383],[107.296484,16.084033],[107.217383,16.136328],[107.069727,16.279834],[107.001953,16.311816],[106.930664,16.353125],[106.892773,16.396533],[106.851074,16.515625],[106.832422,16.52627],[106.791602,16.490332],[106.739551,16.452539],[106.696094,16.458984],[106.656445,16.492627],[106.6375,16.537939],[106.593652,16.600098],[106.546191,16.650732],[106.533691,16.821045],[106.525977,16.876611],[106.502246,16.954102],[106.465332,16.981836],[106.425977,17.002539],[106.333398,17.143701],[106.269531,17.216797],[106.00625,17.415283],[105.973535,17.446973],[105.902734,17.528662],[105.779492,17.644434],[105.691406,17.737842],[105.627246,17.834424],[105.597656,17.918262],[105.588477,17.983691],[105.518555,18.077441],[105.458203,18.154297],[105.4,18.179248],[105.333496,18.189648],[105.273242,18.235352],[105.163281,18.338721],[105.114551,18.405273],[105.08584,18.450098],[105.087012,18.49624],[105.113477,18.573047],[105.14541,18.616797],[105.146484,18.650977],[105.115137,18.678857],[104.993164,18.72832],[104.716504,18.803418],[104.613281,18.860645],[104.517969,18.934082],[104.445801,18.983838],[104.108594,19.195557],[104.006348,19.230908],[103.918359,19.268506],[103.891602,19.30498],[103.896387,19.33999],[103.932031,19.366064],[104.027539,19.420459],[104.062891,19.482568],[104.051562,19.56416],[104.013477,19.646484],[104.032031,19.675146],[104.062793,19.678418],[104.127148,19.680859],[104.259863,19.685498],[104.546289,19.610547],[104.587891,19.61875],[104.743164,19.754736],[104.801758,19.836133],[104.815137,19.904004],[104.845801,19.947168],[104.92793,20.018115],[104.929199,20.082813],[104.888672,20.169092],[104.847852,20.202441],[104.812695,20.216846],[104.69873,20.205322],[104.676953,20.224707],[104.661914,20.289014],[104.656445,20.328516],[104.618848,20.374512],[104.496191,20.413672],[104.392188,20.424756],[104.367773,20.441406],[104.407813,20.485742],[104.478613,20.52959],[104.532715,20.554883],[104.575195,20.600244],[104.583203,20.64668],[104.530371,20.687988],[104.461426,20.73374],[104.349609,20.821094],[104.195312,20.913965],[104.101367,20.945508],[104.052051,20.941211],[103.882031,20.861426],[103.790527,20.809521],[103.714453,20.716943],[103.635059,20.69707],[103.554688,20.737842],[103.463574,20.779834],[103.210742,20.840625],[103.104492,20.89165],[102.883789,21.202588],[102.851172,21.265918],[102.872266,21.3375],[102.8875,21.439941],[102.90957,21.506348],[102.948633,21.569775],[102.95918,21.626221],[102.949609,21.681348],[102.917676,21.712939],[102.876172,21.722266],[102.845215,21.734766],[102.815918,21.807373],[102.798242,21.797949],[102.771094,21.709668],[102.738574,21.67793],[102.695312,21.662109],[102.662012,21.676025],[102.64082,21.711426],[102.63125,21.771338],[102.609668,21.851758],[102.58252,21.904297],[102.4875,21.957764],[102.442676,22.027148],[102.301367,22.178174],[102.183008,22.284033],[102.127441,22.379199],[102.175977,22.414648],[102.237012,22.466016],[102.302246,22.545996],[102.375781,22.646631],[102.406445,22.708008],[102.42793,22.732812],[102.470898,22.750928],[102.517188,22.741016],[102.598535,22.700391],[102.720996,22.648486],[102.830078,22.587158],[102.874219,22.525391],[102.935156,22.466162],[102.981934,22.448242],[103.005371,22.452979],[103.075879,22.49751],[103.136328,22.542236],[103.137598,22.592969],[103.193359,22.638525],[103.266309,22.713525],[103.300586,22.764404],[103.32666,22.769775],[103.356055,22.754688],[103.470996,22.597412],[103.492969,22.587988],[103.525391,22.611572],[103.570703,22.734424],[103.620215,22.782031],[103.637305,22.77002],[103.915039,22.538232],[103.941504,22.540088],[103.971387,22.550488],[103.99082,22.586133],[104.012695,22.666357],[104.053906,22.752295],[104.143066,22.800146],[104.2125,22.809424],[104.238281,22.768506],[104.29834,22.712012],[104.371777,22.704053],[104.526855,22.804102],[104.577539,22.82002],[104.631738,22.818213],[104.687305,22.822217],[104.740039,22.860498],[104.795703,22.911133],[104.814746,23.010791],[104.826563,23.100195],[104.864746,23.136377],[104.910156,23.160547],[104.995703,23.194336],[105.189063,23.281055],[105.23877,23.322119],[105.275391,23.345215],[105.350488,23.307666],[105.440137,23.235352],[105.494531,23.180859],[105.530859,23.121973],[105.548145,23.072656],[105.691211,23.029932],[105.782324,22.969336],[105.842969,22.922803],[105.902637,22.924951],[105.962305,22.937451],[106.000977,22.974756],[106.068457,22.975537],[106.148438,22.970068],[106.183984,22.955127],[106.249414,22.869434],[106.279004,22.857471],[106.338086,22.863477],[106.450879,22.893896],[106.541797,22.90835],[106.624023,22.874268],[106.780273,22.778906],[106.736328,22.710938],[106.701563,22.637744],[106.633105,22.586035],[106.582422,22.573242],[106.550391,22.501367],[106.536328,22.39541],[106.553613,22.341699],[106.593164,22.324512],[106.636523,22.288623],[106.654199,22.241455],[106.660059,22.136475],[106.657715,22.018213],[106.663574,21.978906],[106.697656,21.986182],[106.729492,22.000342],[106.794141,21.981982],[106.874512,21.95127],[106.925195,21.920117],[106.970996,21.923926],[107.006445,21.893408],[107.019824,21.834863],[107.061621,21.794189],[107.178516,21.71709],[107.27207,21.710645],[107.351172,21.608887],[107.433496,21.642285],[107.471387,21.59834],[107.641016,21.613916],[107.759277,21.655029],[107.802051,21.645166],[107.908398,21.5604],[107.972656,21.507959]],[[106.61748,8.682812],[106.589258,8.680518],[106.567969,8.700928],[106.658594,8.766357],[106.649512,8.722998],[106.652539,8.701123],[106.61748,8.682812]],[[107.167676,10.397168],[107.083789,10.336572],[107.07793,10.3875],[107.150879,10.420312],[107.176562,10.446191],[107.194922,10.445703],[107.167676,10.397168]],[[106.865625,20.815723],[106.854102,20.796387],[106.803125,20.84375],[106.769434,20.864209],[106.795313,20.92793],[106.855078,20.858252],[106.865625,20.815723]],[[107.602734,21.216797],[107.458691,21.09165],[107.403516,21.093652],[107.452539,21.235303],[107.47627,21.268945],[107.562695,21.22041],[107.602734,21.216797]],[[107.521289,20.926611],[107.465527,20.900537],[107.399219,20.903467],[107.478613,20.952344],[107.518945,21.012842],[107.55127,21.034033],[107.551074,20.981201],[107.521289,20.926611]],[[107.031348,20.747021],[106.990039,20.743066],[106.910645,20.824219],[106.953418,20.867041],[107.04375,20.836816],[107.064453,20.817285],[107.063965,20.799756],[107.042285,20.761035],[107.031348,20.747021]]]
+const islands=[[8.69,106.61,16],[10.52,108.94,10],[15.38,109.12,9],[20.13,107.72,7],[9.3,103.48,10],[9.69,104.35,10],[16.54,107.34,5],[17.16,107.34,6],[21.04,107.76,16],[15.95,108.51,8],[16.5,112,115],[10,114.4,205]]
+function vietnam([y,x]){
+ if(!Number.isFinite(y+x)||y<6.5||y>23.6||x<101.85||x>117.5)return false
+ if(islands.some(([a,b,r])=>Math.hypot((a-y)*111,(b-x)*106)<r))return true
+ for(const ring of rings){
+  let inside=false
+  for(let i=1;i<ring.length;i++){
+   const [a,b]=ring[i-1],[c,d]=ring[i]
+   if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)inside=!inside
+   // Allow for generalized shorelines and low-resolution administrative data.
+   const t=Math.min(1,Math.max(0,((x-a)*(c-a)+(y-b)*(d-b))/((c-a)**2+(d-b)**2||1)))
+   if((x-a-t*(c-a))**2+(y-b-t*(d-b))**2<.035**2)return true
+  }
+  if(inside)return true
+ }
+ return false
+}
+function rejectPoint(){
+ resetSearch()
+ $('hint').textContent='Điểm nằm ngoài vùng hỗ trợ. Hãy chọn lại trên bản đồ Việt Nam.'
+}
+const vfAttribution='<a href="https://vietflexmap.github.io/openmap/" target="_blank" rel="noopener">Vietflex OpenMap</a> · <a href="https://openfreemap.org/">OpenFreeMap</a> · © OpenMapTiles · <a href="https://openstreetmap.org/copyright">© OpenStreetMap</a>'
+let raw,vf,epoch=0,usingVF=false
+const vfOpts=()=>({language:'vi',basemap:dark?'dark':'light',vietnamReferenceLabels:true,zoomControl:false,attributionControl:false,interactive:false,renderWorldCopies:false,fadeDuration:0})
+function syncVF(){
+ if(!raw||!map.getZoom())return
+ const {lat,lng}=map.getCenter()
+ raw.jumpTo({center:[lng,lat],zoom:map.getZoom()-1})
+}
+function activateVF(){
+ if(usingVF)return
+ usingVF=true
+ tiles?.remove();base.remove()
+ $('warning').hidden=true;$('vf').style.visibility='visible'
+ map.attributionControl.addAttribution(vfAttribution)
+ $('provider').textContent='Vietflex OpenMap'
+}
+async function background(){
+ $('layer').textContent=dark?'Sáng':'Tối'
+ const id=++epoch
+ const fallback=()=>{
+  if(id!==epoch)return
+  if(usingVF)map.attributionControl.removeAttribution(vfAttribution)
+  usingVF=false;$('vf').style.visibility='hidden'
+  $('provider').textContent='Vietflex OpenMap · TEDP'
+  raster()
+ }
+ const timer=setTimeout(fallback,12000)
+ try{
+  if(!window.WebGL2RenderingContext||!window.Vietflex)throw Error('missing Vietflex script')
+  if(!vf){
+   const {lat,lng}=map.getCenter()
+   vf=Vietflex.vietflexMap('vf',{...vfOpts(),center:[lat,lng],zoom:map.getZoom()-1})
+   raw=await vf.ready()
+   map.on('move',syncVF);map.on('resize',()=>{raw.resize();syncVF()});syncVF()
+  }else{
+   await vf.ready();vf.setBasemap(dark?'dark':'light')
+  }
+  const show=()=>{
+   if(id!==epoch||!raw.isStyleLoaded()||!raw.queryRenderedFeatures().length)return
+   clearTimeout(timer);raw.off('idle',show);activateVF()
+  }
+  raw.on('idle',show);show()
+ }catch(e){clearTimeout(timer);fallback()}
+}
+async function captureVF(c,w,h,center,z,signal){
+ const host=document.createElement('div')
+ host.style.cssText='position:fixed;left:-5000px;top:0;pointer-events:none;width:'+w+'px;height:'+h+'px'
+ document.body.append(host)
+ let gl,timeout
+ try{
+  gl=await Vietflex.vietflexMap(host,{...vfOpts(),center:[center.lat,center.lng],zoom:z-1,pixelRatio:1,canvasContextAttributes:{preserveDrawingBuffer:true}}).ready()
+  await new Promise((resolve,reject)=>{
+   const fail=()=>reject(Error('Chưa tải được nền Vietflex. Hãy thử lại.'))
+   timeout=setTimeout(fail,19000)
+   signal.addEventListener('abort',fail,{once:true})
+   gl.once('idle',()=>{
+    if(!gl?.queryRenderedFeatures().length)return fail()
+    c.drawImage(gl.getCanvas(),0,0,w,h);resolve()
+   })
+   gl.triggerRepaint()
+  })
+ }finally{clearTimeout(timeout);gl?.remove();host.remove()}
+}
+function tedp(){
+ return window.VietflexBasemaps?.get('tedp').tiles[0]||'https://tedp.vn/api/map/proxy-tile/{z}/{x}/{y}'
+}
+const nightFilter='invert(92%) hue-rotate(180deg) brightness(85%)'
+
+function raster(){
  if(tiles) tiles.remove()
  base.remove();$('warning').hidden=true
- tiles=L.tileLayer(dark?'https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png':'https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>',maxZoom:19})
+ map.getPane('tilePane').style.filter=dark?nightFilter:'none'
+ tiles=L.tileLayer(tedp(),{attribution:'<a href="https://vietflexmap.github.io/openmap/">Vietflex OpenMap</a> · <a href="https://tedp.vn/">TEDP</a>',maxZoom:19,maxNativeZoom:18,minZoom:3,noWrap:true,crossOrigin:'anonymous'})
  const current=tiles
  tiles.on('tileerror',()=>{if(current===tiles){$('warning').hidden=false;base.addTo(map)}}).addTo(map)
- $('layer').textContent=dark?'Bản đồ sáng':'Bản đồ tối'
+
 }
 map.createPane('sketch').style.zIndex=190
 L.polygon([[28,87],[28,120],[22,115],[21.5,108],[20.8,106.8],[19.8,106],[18.7,105.75],[17.5,106.65],[16.2,108.1],[15.9,108.4],[15.3,108.9],[14.5,109.1],[13,109.42],[11.6,109.05],[10.9,108.1],[10.4,107.1],[9.6,106.55],[8.6,104.85],[10.45,104.5],[10.6,103.6],[12,102.5],[13.4,100.6],[7,99.7],[7,87]],{pane:'sketch',interactive:false,stroke:false,fillColor:'#e0ecd7',fillOpacity:1}).addTo(base)
 for(const [name,y,x] of cities.slice(5,10))L.marker([y,x],{pane:'sketch',interactive:false,icon:L.divIcon({className:'town',html:name})}).addTo(base)
-background()
+document.addEventListener('DOMContentLoaded',background)
+$('country').onclick=()=>map.fitBounds([[8.1,102],[23.5,114]],{paddingTopLeft:[12,52],paddingBottomRight:[12,92],animate:false})
 $('layer').onclick=()=>{dark=!dark;background()}
 const coord=entry=>entry.slice(1), label=([y,x])=>y.toFixed(5)+', '+x.toFixed(5)
 const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('đ','d')
 let searchId=0
 function resetSearch(){searchId++;$('results').replaceChildren();ends.forEach(([name],i)=>$('in'+i).value=name)}
 function choose(i,item){
+ if(!vietnam(coord(item)))return rejectPoint()
  ends[i]=item;resetSearch();target=mode.value==="draw"?2:1-i;update()
 }
 function hint(){
@@ -132,9 +315,10 @@ async function search(i){
  if(local.length)return
  box.textContent='Đang tìm địa danh…'
  try{
- const r=await fetch('https://photon.komoot.io/api/?limit=5&q='+encodeURIComponent(q),{signal:AbortSignal.timeout(8000)})
+ const r=await fetch('https://photon.komoot.io/api/?limit=15&bbox=101.85,6.5,117.5,23.6&q='+encodeURIComponent(q),{signal:AbortSignal.timeout(8000)})
  const data=await r.json()
  if(id!==searchId)return
+ data.features=data.features.filter(f=>f.properties.countrycode?.toLowerCase()==='vn'&&vietnam([...f.geometry.coordinates].reverse())).slice(0,6)
  box.textContent=data.features.length?'':'Không có kết quả. Hãy nhập tọa độ hoặc chọn trên bản đồ.'
  for(const f of data.features){
  const p=f.properties,[x,y]=f.geometry.coordinates
@@ -159,10 +343,15 @@ const passed=L.polyline([],{color:'#007863',weight:6,interactive:false}).addTo(m
 let ride,path=[],lengths=[],progress=0,frame,last,request
 function fit(){
  const points=path.length?path:ends.map(coord)
- map.fitBounds(points,{paddingTopLeft:[Math.min(100,map.getSize().x/4),70],paddingBottomRight:[Math.min(100,map.getSize().x/4),112],maxZoom:16,animate:false})
+ map.fitBounds(points,{paddingTopLeft:[Math.min(100,map.getSize().x/4),Math.min(105,map.getSize().y*.31)],paddingBottomRight:[Math.min(100,map.getSize().x/4),Math.min(140,map.getSize().y*.38)],maxZoom:16,animate:false})
 }
 $('fit').onclick=fit
 map.on('resize',fit)
+function zoomFloor(){
+ const {x,y}=map.getSize()
+ map.setMinZoom(Math.max(4,Math.floor(Math.log2(Math.min(x/16,y/19)*360/256))))
+}
+zoomFloor();map.on('resize',zoomFloor)
 function stop(){
  cancelAnimationFrame(frame);frame=null;play.textContent='▶';play.setAttribute('aria-label','Phát')
 }
@@ -202,6 +391,7 @@ function pin(point,i,name){
  }
  marker.on('dragend',()=>{
  const {lat,lng}=marker.getLatLng().wrap(),p=[lat,lng]
+ if(!vietnam(p)){marker.setLatLng(point);return rejectPoint()}
  if(mid){via[i-2]=p;update(false)}else choose(i,[label(p),...p])
  })
 }
@@ -246,6 +436,10 @@ function update(zoom=true){
  .then(r=>r.json()).then(data=>{
  if(request!==controller||controller.signal.aborted)return
  const r=data.routes[0]
+ if(r.geometry.coordinates.some(([x,y],i)=>i%12===0&&!vietnam([y,x]))){
+  $('note').textContent='Tuyến vượt vùng hỗ trợ Việt Nam. Hãy đổi điểm hoặc tự vẽ tuyến.'
+  return
+ }
  ready(r.geometry.coordinates.map(([x,y])=>[y,x]),name+' · Khoảng '+Math.floor(r.duration/3600)+" giờ "+Math.floor(r.duration%3600/60)+' phút theo OSRM. Điểm được ghép vào đường gần nhất.')
  }).catch(()=>{
  if(request!==controller)return
@@ -426,7 +620,7 @@ async function scene(canvas,signal){
  const bg=document.createElement('canvas');bg.width=w;bg.height=h
  const c=bg.getContext('2d'),g=canvas.getContext('2d')
  let z=19,bounds
- for(;z>=0;z--){
+ for(z=18;z>=0;z--){
   bounds=L.bounds(path.map(p=>map.project(p,z)))
   const size=bounds.getSize()
   if(size.x<=w-340*s&&size.y<=h-260*s)break
@@ -438,16 +632,28 @@ async function scene(canvas,signal){
   if(y<0||y>=2**z)return
   const img=new Image();img.crossOrigin='anonymous'
   const u=(x%2**z+2**z)%2**z
-  img.src='https://basemaps.cartocdn.com/'+(dark?'dark_all':'rastertiles/voyager')+'/'+z+'/'+u+'/'+y+'.png'
+  img.src=L.Util.template(tedp(),{z,x:u,y})
   try{await img.decode()}catch{throw Error('Thiếu ảnh bản đồ. Hãy kiểm tra mạng và thử lại.')}
   signal.throwIfAborted()
   c.drawImage(img,Math.round(256*x-origin.x),Math.round(256*y-origin.y),256,256)
  }
  c.fillStyle=dark?'#192635':'#b4dae9';c.fillRect(0,0,w,h)
+ let vector=usingVF
+ if(vector){
+  try{await captureVF(c,w,h,map.unproject(bounds.getCenter().add([0,18*s]),z),z,signal)}catch(e){
+   signal.throwIfAborted()
+   vector=false
+   $('status').textContent='Đang chuyển sang nền Vietflex TEDP…'
+  }
+ }
+ if(!vector){
  const jobs=[]
  for(let x=Math.floor(origin.x/256);x<Math.ceil((origin.x+w)/256);x++)
  for(let y=Math.floor(origin.y/256);y<Math.ceil((origin.y+h)/256);y++)jobs.push(tile(x,y))
+ if(dark)c.filter=nightFilter
  await Promise.all(jobs)
+ c.filter="none"
+ }
  function line(ctx,i,p,color,width,dash){
   ctx.beginPath();ctx.lineJoin=ctx.lineCap='round'
   ctx.setLineDash(dash?[6*s,12*s]:[])
@@ -470,8 +676,8 @@ async function scene(canvas,signal){
  })
  tag(choices[vehicle][1]+'   ·   '+$('km').textContent,w/2,39*s,'#162d39',19)
  c.fillStyle='#fff';c.fillRect(0,h-32*s,w,32*s);c.fillStyle='#162d39';c.font='bold '+15*s+'px system-ui'
- c.textAlign='left';c.fillText('Mình đi đâu?',18*s,h-16*s)
- c.textAlign='right';c.fillText('© OpenStreetMap contributors · openstreetmap.org/copyright   © CARTO',w-18*s,h-16*s)
+ c.textAlign='left';c.fillText('Mình đi đâu?  ·  Long Ngo',18*s,h-16*s)
+ c.textAlign='right';c.fillText((vector?'Vietflex OpenMap · OpenFreeMap · © OpenMapTiles':'Vietflex OpenMap · TEDP')+(vector?' · © OpenStreetMap contributors · openstreetmap.org/copyright':' · tedp.vn'),w-18*s,h-16*s,w*.76)
  return t=>{
   const {p,i,angle}=position(t),v=xy(p)
   g.drawImage(bg,0,0);line(g,i,v,'#007361',6)
@@ -522,6 +728,7 @@ choices.forEach(([icon,name,profile],i)=>{
 })
 map.on('click',e=>{
  const {lat,lng}=e.latlng.wrap(),p=[lat,lng]
+ if(!vietnam(p))return rejectPoint()
  if(target===2){via.push(p);update(false)}
  else {
  const i=target;ends[i]=[label(p),...p];resetSearch()
