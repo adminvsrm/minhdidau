@@ -158,7 +158,7 @@ footer{bottom:36px}
 </style>
 <aside>
 <header><svg width="42" height="42" viewBox="0 0 26 26" fill="none" stroke="white" stroke-width="2.4"><circle cx="5" cy="21" r="3"/><path d="M8 21h10a4 4 0 0 0 0-8H7a4 4 0 0 1 0-8h10"/><circle cx="20" cy="5" r="3" fill="#ffbc62"/></svg><div><strong>Mình đi đâu? 3D</strong><small>Việt Nam · <span id="provider">Đang tải bản đồ…</span></small></div></header>
-<div class="row"><b>Hành trình</b><button class="link" id="swap">Đảo chiều</button></div>
+<div class="row"><b>Hành trình</b><button id="voiceOpen" class="link">Giọng nói</button><button class="link" id="swap">Đảo chiều</button></div>
 <div id="legs" aria-label="Danh sách chặng"></div>
 <div class="row"><button id="add" class="link">+ Thêm điểm dừng</button><button id="remove" class="link" hidden>Xóa</button><button id="sample" class="link">Mẫu 3 chặng</button></div>
 <div id="insert" hidden><select id="where" aria-label="Vị trí điểm mới"><option value="last">Nối vào cuối hành trình</option><option value="between">Chèn giữa hai điểm đang chọn</option></select><div class="field"><input id="in2" aria-label="Điểm dừng mới" placeholder="Tên nơi đến hoặc tọa độ"><button id="find2">Tìm</button></div></div>
@@ -190,6 +190,33 @@ footer{bottom:36px}
 <dialog id="dialog"><canvas id="preview"></canvas><video id="movie" controls playsinline hidden style="width:100%;border-radius:12px"></video><div id="status" role="status"></div><div class="row"><button id="close">Hủy</button><a id="download" download="minhdidau-3D.mp4" hidden>Tải MP4</a></div></dialog>
 <div id="cinema" hidden><canvas id="screen" tabindex="0" aria-label="Kéo để xoay, cuộn để đổi độ cao. Dùng phím mũi tên và cộng trừ."></canvas><button id="toggleCam">Tự động</button><span id="pose"></span><div id="busy" role="status"></div><button id="back">Chỉnh tuyến</button></div><footer><button id="play" aria-label="Phát">▶</button><input type="range" aria-label="Vị trí phát" id="seek" min="0" max="1000" value="0"><output id="time"></output><select id="speed" aria-label="Tốc độ phát"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></footer>
 </main>
+<style>
+#speak{position:fixed;z-index:1001;width:60px;height:60px;display:grid;place-items:center;border-radius:50%;border:3px solid #fff;background:#006a59;color:white;box-shadow:0 5px 19px #16383455;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#speak:active{cursor:grabbing}#speak[data-state="record"]{background:#c74028;box-shadow:0 0 0 8px #e1675538}
+#speak svg{pointer-events:none}
+#speechBox{position:fixed;z-index:1000;width:min(342px,calc(100vw - 20px));background:white;box-shadow:0 6px 30px #132c3850;padding:15px;border-radius:18px;overflow:auto;overscroll-behavior:contain;font-size:14px;max-height:calc(100dvh - 24px)}
+#speechBox[hidden]{display:none}#speechBox input{width:100%;font-size:16px;padding:10px;border:1px solid #9badb6;border-radius:9px}
+#speechBox p{margin:9px 0;line-height:1.5;overflow-wrap:anywhere}
+#speechBox .row{gap:6px;margin:6px 0}
+#speechBox small{display:block;font-size:12px}#speechBox a{color:#006a59}
+#speakNow{color:white;background:#006a59}#speechBox button{padding:8px 10px}
+#speechBox button[hidden]{display:none}
+#voiceChoices button{display:block;width:100%;text-align:left;margin:5px 0}
+#voiceOpen{color:#006a59;font-size:13px;padding:8px;margin:0}
+@media(max-width:740px){#speak{width:52px;height:52px}#speechBox{padding:12px}}
+</style>
+<button id="speak" type="button" title="Nói hành trình · Kéo để di chuyển" aria-label="Nói hành trình" aria-controls="speechBox" aria-expanded="false">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2M12 19v3M9 22h6"/></svg>
+</button>
+<section id="speechBox" aria-label="Điều khiển giọng nói" hidden>
+<div class="row"><b>Hành trình bằng giọng nói</b><button id="voiceClose" aria-label="Đóng giọng nói">Đóng</button></div>
+<p id="voiceState" role="status" aria-live="polite">Thử nói “Đi từ Bến Tre đến Vĩnh Long bằng ô tô”.</p>
+<input id="voiceText" maxlength="240" aria-label="Lệnh hành trình" placeholder="Đi từ Bến Tre đến Vĩnh Long">
+<div id="voiceChoices"></div>
+<div class="row"><button id="speakNow">Bắt đầu nói</button><button id="voiceRun">Thực hiện</button><button id="voiceUndo" hidden>Hoàn tác</button></div>
+<small><a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">TinyASR</a> · Tiếng Việt · Tải khoảng 35 MB lần đầu. Âm thanh được xử lý tại máy. Tìm địa danh và tính đường có thể dùng dịch vụ trực tuyến.</small>
+</section>
+
 <script defer src="https://vietflexmap.github.io/openmap/plugins/basemaps.js"></script>
 <script defer src="https://vietflexmap.github.io/openmap/dist/vietflex.js"></script>
 <script>/*!Copyright 2010-2011 CloudMade, 2010-2022 Vladimir Agafonkin
@@ -463,7 +490,7 @@ function loadLeg(index,zoom=false){
  const l=getLeg()
  ends=stops.slice(index,index+2);vehicle=l.id;mode.value=l.kind;via=l.via
  $('color').value=l.color
- resetSearch();target=l.kind==='draw'?2:0;update(zoom)
+ resetSearch();target=l.kind==='draw'?2:0;return update(zoom)
 }
 function itinerary(){
  controls()
@@ -646,6 +673,7 @@ async function update(zoom=true){
  if(zoom)fit()
  $('watch').disabled=$('export').disabled=play.disabled=$('seek').disabled=false
  render(parts[active].from)
+ return true
 }
 function km(d){return d<1000?Math.round(d)+' m':(d/1000).toLocaleString('vi-VN',{maximumFractionDigits:1})+' km'}
 function position(t){
@@ -1264,4 +1292,374 @@ $('retry').onclick=()=>update()
 $('quality').onchange=()=>$('advice').hidden=$('quality').value!=='2160'
 mode.onchange=changeMode
 loadLeg(0,true)
+// TinyASR C ABI. The recognition model, VAD and WASM stay in a dedicated worker.
+function tinyWorker(){
+ const base='https://dkaraush.github.io/tinyasr/'
+ let api,model
+ async function resource(name,compressed=false){
+  const get=path=>fetch(base+path,{signal:AbortSignal.timeout(150000)})
+  let res=await get(name+(compressed?'.gz':''))
+  if(!res.ok&&compressed)res=await get(name)
+  if(!res.ok)throw Error('Không tải được '+name)
+  const bytes=new Uint8Array(await res.arrayBuffer())
+  if(bytes[0]===31&&bytes[1]===139){
+   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+   return new Uint8Array(await new Response(stream).arrayBuffer())
+  }
+  return bytes
+ }
+ function copy(bytes){
+  const ptr=api.tinyasr_alloc(bytes.byteLength)
+  new Uint8Array(api.memory.buffer,ptr,bytes.byteLength).set(bytes)
+  return ptr
+ }
+ function string(p){
+  const bytes=new Uint8Array(api.memory.buffer)
+  const end=bytes.indexOf(0,p)
+  return new TextDecoder().decode(bytes.subarray(p,end))
+ }
+ async function init(){
+  const [wasm,vad,vi]=await Promise.all([resource('web/tinyasr.wasm'),resource('models/silero_vad.onnx',true),resource('models/vi.tzf',true)])
+  const result=await WebAssembly.instantiate(wasm,{env:{now:()=>performance.now()/1000}})
+  api=result.instance.exports
+  const v=copy(vad),m=copy(vi),e=copy(new Uint8Array(512))
+  model=api.tinyasr_load(m,vi.length,v,vad.length,e,512)
+  if(!model)throw Error(string(e))
+  for(const [p,n] of [[v,vad.length],[m,vi.length],[e,512]])api.tinyasr_dealloc(p,n)
+ }
+ function transcribe(pcm){
+  const code=copy(new Uint8Array([118,105,0])),err=copy(new Uint8Array(512))
+  const file=api.tinyasr_file_new(model,code,4,err,512)
+  api.tinyasr_dealloc(code,3)
+  const reason=file?'':string(err)
+  api.tinyasr_dealloc(err,512)
+  if(!file)throw Error(reason)
+  const words=[]
+  function drain(){
+   for(let ptr;(ptr=api.tinyasr_file_next(file));)words.push(...JSON.parse(string(ptr)))
+  }
+  try{
+   for(let i=0;i<pcm.length;i+=80000){
+    const wave=pcm.subarray(i,i+80000),p=copy(new Uint8Array(wave.buffer,wave.byteOffset,wave.byteLength))
+    api.tinyasr_file_push(file,p,wave.length);api.tinyasr_dealloc(p,wave.byteLength);drain()
+   }
+   api.tinyasr_file_finish(file);drain()
+   return words.map(w=>(w.join?'':' ')+w.text).join('').trim()
+  }finally{api.tinyasr_file_free(file)}
+ }
+ self.onmessage=async({data})=>{
+  try{
+   if(data==='boot'){await init();self.postMessage({ready:true})}
+   else self.postMessage({text:transcribe(data)})
+  }catch(e){self.postMessage({error:String(e.message||e)})}
+ }
+}
+
+// Vietnamese commands are parsed locally. Only place names and route coordinates
+// are passed to the same services as the manual editor.
+function wordsForRoute(raw){
+ const tokens=raw.normalize('NFC').replace(/[.,!?;:…"'“”()\-/]+/gu,' ').trim().split(/\s+/)
+ const keys=tokens.map(clean)
+ const phrase=keys.join(' ')
+ const rides=[['xe suv',8],['suv',8],['xe may',1],['mo to',1],['xe buyt',2],['xe bus',2],['xe dap',3],['di bo',4],['may bay',5],['phi co',5],['tau hoa',6],['xe lua',6],['thuyen',7],['tau thuy',7],['o to',0],['xe hoi',0],['xe khach',2]]
+ const chosen=rides.find(([name])=>(' '+phrase+' ').includes(' '+name+' '))
+ const id=chosen?.[1]??(/(^| )bay (tu|den) /.test(phrase)?5:0)
+ let start=keys.indexOf('tu')+1
+ if(!start){
+  const intro=phrase.match(/^(?:(?:hay |cho toi |toi muon |chi duong |tim duong |di |bay |xuat phat |bat dau |tai |o )+)/)
+  if(intro)start=intro[0].trim().split(' ').length
+ }
+ let split=keys.findIndex((w,i)=>i>start&&['den','toi','sang'].includes(w))
+ if(split<0)throw Error('Hãy nói “Đi từ Bến Tre đến Vĩnh Long bằng ô tô”.')
+ let end=tokens.length
+ const suffix=keys.findIndex((word,i)=>i>split+1&&['bang','voi','nhe','nha','giup','dum'].includes(word))
+ if(suffix!==-1)end=suffix
+ if(chosen){
+  const parts=chosen[0].split(' ')
+  for(let i=split+2;i<end;i++){
+   if(keys.slice(i,i+parts.length).join(' ')===chosen[0]){
+    end=i-(keys[i-1]==='di'?1:0);break
+   }
+  }
+ }
+ const place=(a,b)=>tokens.slice(a,b).join(' ').replace(/\s+(?:đi|di|đến|tới)$/iu,'').trim()
+ const from=place(start,split),to=place(split+1,end)
+ if(!from||!to||from.length>90||to.length>90)throw Error('Cần đủ điểm đi và điểm đến. Hãy sửa câu bên dưới.')
+ return {from,to,id}
+}
+function localVoicePlace(name){
+ const norm=s=>clean(s).replace(/[.\s]+/g,' ').trim().replace(/^(?:thanh pho|tp|tinh) /,'')
+ const key=norm(name)
+ if(['sai gon','hcm','ho chi minh','tphcm','tp hcm','saigon'].includes(key))return cities[0]
+ return cities.find(c=>norm(c[0])===key)
+}
+;(()=>{
+ const mic=$('speak'),box=$('speechBox'),field=$('voiceText'),message=$('voiceState'),voiceList=$('voiceChoices')
+ let generation=0,phase='idle',undo=null,timer,job,worker,loaded=false,shutdownMic,manualEnd
+ const current=id=>id===generation
+ function status(text){message.textContent=text}
+ function state(name){
+  phase=name;mic.dataset.state=name
+  const label=name==='record'?'Dừng ghi':name==='idle'?'Bắt đầu nói':'Hủy lệnh'
+  $('speakNow').textContent=label
+  mic.setAttribute('aria-label',name==='idle'?'Nói hành trình':label)
+  $('voiceRun').disabled=name!=='idle'
+  field.disabled=name!=='idle'
+  $('voiceUndo').disabled=name!=='idle'
+ }
+ function cancel(){
+  generation++;clearTimeout(timer);job?.abort();job=null
+  shutdownMic?.();shutdownMic=null;manualEnd=null
+  if(phase==='loading'||phase==='decode'){worker?.terminate();worker=null;loaded=false}
+  voiceList.replaceChildren();state('idle')
+ }
+ function hide(){cancel();box.hidden=true;mic.setAttribute('aria-expanded','false')}
+ function open(){box.hidden=false;mic.setAttribute('aria-expanded','true');arrange()}
+ $('voiceClose').onclick=hide
+ $('voiceOpen').onclick=()=>{open();field.focus()}
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)hide()})
+ window.addEventListener('pagehide',hide)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&['record','access'].includes(phase))hide()})
+ // Normalized coordinates allow the control to stay visible after rotation.
+ let saved
+ try{saved=JSON.parse(localStorage.getItem('minhdidau.mic.pos'))}catch{}
+ function arrange(){
+  if(box.hidden)return
+  const r=mic.getBoundingClientRect(),width=innerWidth,height=innerHeight
+  box.style.maxHeight='calc(100dvh - 24px)'
+  const w=box.offsetWidth
+  let x=r.left-w-10,y=r.top-box.offsetHeight+8
+  if(x<8&&r.right+w+10<width-8)x=r.right+10
+  else if(x<8){
+   x=(width-w)/2
+   const above=r.top-18,below=height-r.bottom-18
+   box.style.maxHeight=Math.max(100,Math.max(above,below))+'px'
+   y=above>below?r.top-10-box.offsetHeight:r.bottom+10
+  }
+  box.style.left=Math.max(8,x)+'px'
+  box.style.top=Math.max(8,Math.min(y,height-box.offsetHeight-8))+'px'
+ }
+ const bounds=()=>[Math.max(1,innerWidth-mic.offsetWidth-16),Math.max(1,innerHeight-mic.offsetHeight-16)]
+ function move(x,y,persist=false){
+  const [w,h]=bounds()
+  x=clamp(x,8,w+8);y=clamp(y,8,h+8)
+  mic.style.left=x+'px';mic.style.top=y+'px'
+  if(persist){
+   saved=[(x-8)/w,(y-8)/h]
+   try{localStorage.setItem('minhdidau.mic.pos',JSON.stringify(saved))}catch{}
+  }
+  arrange()
+ }
+ function place(){
+  const [w,h]=bounds()
+  if(Array.isArray(saved)&&saved.length===2&&saved.every(Number.isFinite))move(8+saved[0]*w,8+saved[1]*h)
+  else move(w-9,Math.max(86,document.querySelector('main').getBoundingClientRect().bottom-190))
+ }
+ let drag=null,skip=false
+ mic.onpointerdown=e=>{
+  if(e.button||!e.isPrimary)return
+  skip=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:mic.offsetLeft,top:mic.offsetTop}
+  mic.setPointerCapture(e.pointerId)
+ }
+ mic.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+  if(Math.hypot(dx,dy)>6)skip=true
+  if(skip)move(drag.left+dx,drag.top+dy)
+ }
+ mic.onpointerup=mic.onpointercancel=mic.onlostpointercapture=e=>{
+  if(drag&&e.pointerId===drag.id){
+   if(skip)move(mic.offsetLeft,mic.offsetTop,true)
+   drag=null
+  }
+ }
+ mic.onkeydown=e=>{
+  if(!e.key.startsWith('Arrow'))return
+  e.preventDefault()
+  move(mic.offsetLeft+16*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),mic.offsetTop+16*((e.key==='ArrowDown')-(e.key==='ArrowUp')),true)
+ }
+ mic.onclick=e=>{if(skip&&e.detail){skip=false;return}toggle()}
+ window.addEventListener('resize',place)
+ new ResizeObserver(arrange).observe(box)
+ place()
+ function askPlace(options,name,signal){
+  return new Promise((resolve,reject)=>{
+   status('Chọn đúng địa điểm cho “'+name+'”.')
+   voiceList.replaceChildren()
+   for(const entry of options){
+    const b=document.createElement('button');b.textContent=entry[0]
+    b.onclick=()=>{voiceList.replaceChildren();resolve(entry)};voiceList.append(b)
+   }
+   signal.addEventListener('abort',()=>reject(signal.reason),{once:true})
+  })
+ }
+ async function resolvePlace(name,signal){
+  const known=localVoicePlace(name)
+  if(known)return known
+  status('Đang tìm “'+name+'”…')
+  const url='https://photon.komoot.io/api/?limit=10&bbox=101.85,6.5,117.5,23.6&q='+encodeURIComponent(name)
+  const reply=await fetch(url,{signal:AbortSignal.any([signal,AbortSignal.timeout(12000)])})
+  if(!reply.ok)throw Error('Dịch vụ tìm địa danh đang bận. Hãy thử lại.')
+  const places=[]
+  for(const f of (await reply.json()).features){
+   const props=f.properties,[x,y]=f.geometry.coordinates
+   if(props.countrycode?.toLowerCase()!=='vn'||!vietnam([y,x]))continue
+   if(places.some(q=>map.distance(coord(q),[y,x])<500))continue
+   const text=[...new Set([props.name,props.city,props.state].filter(Boolean))].join(', ')
+   if(text)places.push([text,y,x])
+  }
+  signal.throwIfAborted()
+  if(!places.length)throw Error('Chưa tìm thấy “'+name+'”. Hãy thêm tên tỉnh hoặc thành phố.')
+  const exact=places.filter(row=>clean(row[0].split(',')[0])===clean(name))
+  if(exact.length===1)return exact[0]
+  if(places.length===1)return places[0]
+  return askPlace((exact.length?exact:places).slice(0,5),name,signal)
+ }
+ function snapshot(){
+  return {points:stops.slice(),parts:legs,index:active}
+ }
+ async function restore(prev){
+  stops.splice(0,stops.length,...prev.points);legs=prev.parts
+  await loadLeg(prev.index,true)
+ }
+ $('voiceUndo').onclick=async()=>{
+  if(!undo)return
+  const prev=undo;undo=null;$('voiceUndo').hidden=true
+  cancel();await restore(prev);status('Đã khôi phục hành trình trước.')
+ }
+ async function execute(){
+  cancel()
+  const id=generation
+  job=new AbortController()
+  const signal=job.signal
+  state('route')
+  try{
+   const cmd=wordsForRoute(field.value)
+   const a=await resolvePlace(cmd.from,signal),b=await resolvePlace(cmd.to,signal)
+   signal.throwIfAborted()
+   if(map.distance(coord(a),coord(b))<1)throw Error('Điểm đi và điểm đến trùng nhau. Hãy thử lại.')
+   const kind=choices[cmd.id][2]?'road':cmd.id===5?'arc':'line'
+   const part=leg(cmd.id,kind,$('color').value)
+   status('Đang dựng tuyến '+a[0]+' → '+b[0]+'…')
+   // Keep the previous itinerary intact until a valid route is available.
+   await geometry(part,coord(a),coord(b),signal);signal.throwIfAborted()
+   undo=snapshot();$('voiceUndo').hidden=false
+   stops.splice(0,stops.length,a,b);legs=[part]
+   const success=await loadLeg(0,true)
+   if(!current(id))return
+   if(!success)throw Error('Không dựng được tuyến. Hãy sửa điểm hoặc hoàn tác.')
+   status(a[0]+' → '+b[0]+' · '+choices[cmd.id][1]+' · '+$('km').textContent+(kind==='road'?'':' · Mô phỏng'))
+   play.click()
+  }catch(e){
+   if(current(id))status(e instanceof TypeError?'Không kết nối được dịch vụ bản đồ. Kiểm tra mạng rồi thử lại.':e.message)
+  }finally{if(current(id)){state('idle');job=null}}
+ }
+ $('voiceRun').onclick=execute
+ field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)execute()}
+ function runWorker(data){
+  return new Promise((resolve,reject)=>{
+   const deadline=setTimeout(()=>reject(Error('Quá thời gian nhận dạng. Hãy thử lại.')),data==='boot'?160000:30000)
+   worker.onerror=()=>{clearTimeout(deadline);reject(Error('Trình duyệt không chạy được TinyASR. Hãy nhập lệnh.'))}
+   worker.onmessage=e=>{
+    clearTimeout(deadline)
+    if(e.data.error)reject(Error('TinyASR chưa sẵn sàng. Kiểm tra mạng hoặc nhập lệnh.'))
+    else resolve(e.data)
+   }
+   worker.postMessage(data,data==='boot'?[]:[data.buffer])
+  })
+ }
+ async function record(id,audio){
+  state('access');status('Hãy cho phép dùng micro để nói hành trình.')
+  let stream,src,processor,done=false,resolvePCM,rejectPCM
+  const waiting=new Promise((a,b)=>{resolvePCM=a;rejectPCM=b})
+  const samples=[],rate=audio.sampleRate
+  let count=0,last=0,voiced=0
+  function close(){
+   stream?.getTracks().forEach(t=>t.stop())
+   src?.disconnect();processor?.disconnect()
+   if(audio.state!=='closed')audio.close().catch(()=>{})
+  }
+  function finish(){
+   if(done)return
+   done=true;clearTimeout(timer);close()
+   if(!current(id))return resolvePCM(null)
+   if(voiced<rate*.12)return rejectPCM(Error('Chưa nghe thấy giọng nói. Nhấn mic và nói lại.'))
+   const all=new Float32Array(count)
+   let offset=0
+   for(const chunk of samples){all.set(chunk,offset);offset+=chunk.length}
+   const pcm=new Float32Array(Math.floor(count*16000/rate))
+   for(let i=0;i<pcm.length;i++){
+    const lo=Math.floor(i*rate/16000),hi=Math.max(lo+1,Math.floor((i+1)*rate/16000))
+    let sum=0
+    for(let j=lo;j<hi;j++)sum+=all[j]
+    pcm[i]=sum/(hi-lo)
+   }
+   resolvePCM(pcm)
+  }
+  shutdownMic=()=>{close();if(!done){done=true;resolvePCM(null)}}
+  await audio.resume()
+  if(!current(id))return null
+  stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,noiseSuppression:true,echoCancellation:true},video:false})
+  if(!current(id)){close();return null}
+  src=audio.createMediaStreamSource(stream)
+  const accept=chunk=>{
+   if(done)return
+   samples.push(chunk);count+=chunk.length
+   let energy=0
+   for(const x of chunk)energy+=x*x
+   if(energy/chunk.length>.000035){last=count;voiced+=chunk.length}
+   if((voiced>rate*.2&&count-last>rate*1.45)||count>rate*16)finish()
+  }
+  if(audio.audioWorklet){
+   const url=URL.createObjectURL(new Blob(['class Capture extends AudioWorkletProcessor {process(inputs){const a=inputs[0]?.[0];if(a)this.port.postMessage(a);return true}} registerProcessor("voice-capture",Capture)'],{type:'text/javascript'}))
+   try{await audio.audioWorklet.addModule(url)}finally{URL.revokeObjectURL(url)}
+   if(!current(id))return null
+   processor=new AudioWorkletNode(audio,'voice-capture')
+   processor.port.onmessage=e=>accept(e.data)
+  }else{
+   processor=audio.createScriptProcessor(2048,1,1)
+   processor.onaudioprocess=e=>accept(e.inputBuffer.getChannelData(0).slice())
+  }
+  src.connect(processor);processor.connect(audio.destination)
+  state('record');status('Đang nghe… Nói “Đi từ Bến Tre đến Vĩnh Long”. Ngừng nói hoặc bấm mic để kết thúc.')
+  manualEnd=finish;timer=setTimeout(finish,16500)
+  return waiting
+ }
+ async function toggle(){
+  open()
+  if(phase==='record'){manualEnd?.();return}
+  if(phase!=='idle'){cancel();status('Đã hủy.');return}
+  cancel();stop()
+  const id=generation
+  try{
+   if(!navigator.mediaDevices?.getUserMedia||!window.AudioContext||!window.WebAssembly)throw Error('Hãy mở bằng Chrome hoặc Edge qua HTTPS, hoặc nhập lệnh bên dưới.')
+   const audio=new AudioContext()
+   shutdownMic=()=>audio.close().catch(()=>{})
+   await audio.resume()
+   if(!current(id))return
+   if(!loaded){
+    state('loading');status('Đang tải TinyASR tiếng Việt (khoảng 35 MB). Chờ thông báo “Đang nghe” rồi nói.')
+    const url=URL.createObjectURL(new Blob(['('+tinyWorker.toString()+')()'],{type:'text/javascript'}))
+    try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+    await runWorker('boot')
+    if(!current(id))return
+    loaded=true
+   }
+   const pcm=await record(id,audio)
+   if(!current(id)||!pcm)return
+   shutdownMic=null;manualEnd=null
+   state('decode');status('Đang nhận dạng tiếng Việt tại máy…')
+   const result=await runWorker(pcm)
+   if(!current(id))return
+   if(!result.text){state('idle');status('Chưa nhận ra câu lệnh. Hãy nói lại hoặc nhập tên hai nơi.');return}
+   field.value=result.text;state('idle');await execute()
+  }catch(e){
+   if(!current(id))return
+   cancel()
+   status(e.name==='NotAllowedError'?'Chưa có quyền micro. Cho phép micro trong trình duyệt hoặc nhập lệnh.':e.name==='NotFoundError'?'Không tìm thấy micro. Hãy nhập lệnh bên dưới.':e.message)
+  }
+ }
+ $('speakNow').onclick=toggle
+})()
+
 </script></html>
