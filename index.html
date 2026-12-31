@@ -137,6 +137,24 @@ footer{bottom:36px}
 #busy{position:absolute;top:46%;text-align:center;width:100%;padding:12px;color:white;font-size:14px}
 #cinema:not([hidden])~footer{bottom:12px}
 @media(max-width:740px),(max-height:520px){#screen{top:48%;height:calc(100% - 120px)}#back{top:8px;font-size:12px}#settings{font-size:12px}#cinema:not([hidden])~footer{bottom:9px}}
+#camera{margin:13px 0;border-radius:14px;padding:12px;background:#eff5f4;color:#163741;font-size:13px}
+#camera label{font-size:13px;font-weight:600}#camera input{accent-color:#007663;cursor:pointer}
+#camera .switch{display:flex;gap:6px;align-items:center}
+#camera select{margin:5px 0 9px}
+#camera .range{display:grid;grid-template-columns:105px minmax(50px,1fr) 46px;align-items:center;gap:5px;min-height:36px}
+.range input{width:100%;margin:0}.range output{text-align:right;font-size:13px;color:#006959}
+#camera small{display:block;font-size:12px;line-height:1.55;margin-top:5px}
+#screen{touch-action:none;cursor:grab}#screen:active{cursor:grabbing}
+#screen:focus-visible{outline:2px solid #42d3bb;outline-offset:-3px}
+#toggleCam{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#254350;color:white;border:0}
+#pose{position:absolute;top:62px;left:50%;transform:translateX(-50%);color:#ecf8fb;font:500 12px system-ui;white-space:nowrap;pointer-events:none}
+@media(max-width:740px),(max-height:520px){
+ #toggleCam{top:8px;font-size:12px;padding:11px 8px}
+ #pose{top:49px;font-size:11px}
+ #screen{top:51%;height:calc(100% - 136px)}
+ #camera .range{grid-template-columns:96px minmax(40px,1fr) 43px}
+}
+@media(max-width:390px){#toggleCam{left:47%;font-size:11px}#back{left:5px;padding:10px 6px}}
 </style>
 <aside>
 <header><svg width="42" height="42" viewBox="0 0 26 26" fill="none" stroke="white" stroke-width="2.4"><circle cx="5" cy="21" r="3"/><path d="M8 21h10a4 4 0 0 0 0-8H7a4 4 0 0 1 0-8h10"/><circle cx="20" cy="5" r="3" fill="#ffbc62"/></svg><div><strong>Mình đi đâu? 3D</strong><small>Việt Nam · <span id="provider">Đang tải bản đồ…</span></small></div></header>
@@ -147,11 +165,20 @@ footer{bottom:36px}
 <div id="fields"></div><div id="results"></div>
 <div id="hint" role="status">Chạm bản đồ để đặt điểm đi, sau đó đặt điểm đến.</div>
 <div class="row"><h2>Phương tiện 3D</h2><label class="row"><small>Màu</small><input type="color" id="color" value="#f05a2a"></label></div><div id="vehicles"></div>
-<h2><label for="mode">Kiểu đường đi</label></h2>
+<div class="row" style="margin:14px 0 8px"><label for="mode"><b>Đường đi</b></label><button id="road">Bám đường thực tế</button></div>
 <select id="mode"><option value="arc">Đường cong mô phỏng</option><option value="road">Bám đường thực tế</option><option value="line">Đường thẳng</option><option value="draw">Tự vẽ qua các điểm</option></select>
-<div id="edit" hidden><button class="link" id="undo">Bỏ điểm cuối vừa thêm</button><button class="link" id="clear">Xóa điểm qua</button></div>
+<small id="roadHelp" style="display:block;margin-top:6px"></small><div id="edit" hidden><button class="link" id="pass">Thêm điểm qua</button><button class="link" id="undo">Hoàn tác điểm qua</button><button class="link" id="clear">Xóa điểm qua</button></div>
 <div id="settings"><label><input type="checkbox" id="terrain" checked> Địa hình 3D</label><label><input type="checkbox" id="follow" checked> Camera bám theo</label></div>
 <div class="row"><label for="relief"><small>Độ nổi địa hình</small></label><select id="relief"><option value=".5">Nhẹ</option><option value="1" selected>Vừa</option><option value="1.35">Cao</option></select></div>
+<section id="camera" aria-label="Camera 360 độ">
+<div class="row"><b>Camera 360°</b><button id="resetCam" class="link">Đặt lại</button></div>
+<label class="switch"><input type="checkbox" id="autoCam" checked> Chuyển góc điện ảnh</label>
+<div style="margin-top:10px"><label id="shotLabel" for="shot">Góc quay chặng</label>
+<select id="shot"><option value="auto">Tự động theo chặng</option><option value="chase">Theo sau</option><option value="side">Song song</option><option value="orbit">Bay vòng 360°</option><option value="wide">Toàn cảnh</option></select></div>
+<label class="range"><span id="yawLabel">Hướng nhìn</span><input type="range" id="yaw" min="0" max="360" value="0" aria-label="Xoay camera"><output id="yawOut"></output></label>
+<label class="range"><span id="pitchLabel">Góc nghiêng</span><input type="range" id="pitch" min="0" max="68" value="45" aria-label="Góc nghiêng"><output id="pitchOut"></output></label>
+<label class="range">Độ cao<input type="range" id="height" min="35" max="245" value="100" aria-label="Độ cao tương đối"><output id="heightOut"></output></label>
+<small id="camTip"></small></section>
 <div class="row options"><label>Thời lượng<select id="duration"><option value="6">6 giây</option><option value="12" selected>12 giây</option><option value="24">24 giây</option></select></label><label>Video MP4<select id="quality"><option value="720">HD 720p</option><option value="1080">Full HD 1080p</option><option value="2160">4K UHD</option></select></label></div>
 <button id="watch">Xem phim hành trình</button><small id="advice" hidden>4K cần nhiều bộ nhớ và mạng ổn định. Nếu thiết bị bị chậm, hãy chọn 1080p.</small><div id="summary"><small>Độ dài tuyến</small><b id="km"></b><div id="note" role="status"></div><button id="retry" hidden>Thử lại</button></div>
 <div class="credit">Phát triển bởi <a href="https://github.com/adminvsrm">Long Ngo</a> · <a href="https://github.com/adminvsrm/minhdidau/blob/main/LICENSE">MIT</a></div>
@@ -161,7 +188,7 @@ footer{bottom:36px}
 <div id="warning" hidden>Sơ đồ minh họa · Không tải được bản đồ</div>
 <button id="export">Xuất MP4</button>
 <dialog id="dialog"><canvas id="preview"></canvas><video id="movie" controls playsinline hidden style="width:100%;border-radius:12px"></video><div id="status" role="status"></div><div class="row"><button id="close">Hủy</button><a id="download" download="minhdidau-3D.mp4" hidden>Tải MP4</a></div></dialog>
-<div id="cinema" hidden><canvas id="screen"></canvas><div id="busy" role="status"></div><button id="back">Chỉnh tuyến</button></div><footer><button id="play" aria-label="Phát">▶</button><input type="range" aria-label="Vị trí phát" id="seek" min="0" max="1000" value="0"><output id="time"></output><select id="speed" aria-label="Tốc độ phát"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></footer>
+<div id="cinema" hidden><canvas id="screen" tabindex="0" aria-label="Kéo để xoay, cuộn để đổi độ cao. Dùng phím mũi tên và cộng trừ."></canvas><button id="toggleCam">Tự động</button><span id="pose"></span><div id="busy" role="status"></div><button id="back">Chỉnh tuyến</button></div><footer><button id="play" aria-label="Phát">▶</button><input type="range" aria-label="Vị trí phát" id="seek" min="0" max="1000" value="0"><output id="time"></output><select id="speed" aria-label="Tốc độ phát"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></footer>
 </main>
 <script defer src="https://vietflexmap.github.io/openmap/plugins/basemaps.js"></script>
 <script defer src="https://vietflexmap.github.io/openmap/dist/vietflex.js"></script>
@@ -198,7 +225,7 @@ License: BSD-2-clause
 <script>
 const $=id=>document.getElementById(id), mode=$('mode'), play=$('play')
 const cities=[['TP. Hồ Chí Minh',10.7769,106.7009],['Đà Nẵng',16.0678,108.2208],['Hà Nội',21.0285,105.8542],['Bến Tre',10.243,106.375],['Vĩnh Long',10.253,105.972],['Cần Thơ',10.046,105.747],['Đà Lạt',11.94,108.44],['Nha Trang',12.24,109.19],['Huế',16.46,107.59],['Phú Quốc',10.22,103.96],['Vũng Tàu',10.35,107.08],['Hội An',15.88,108.33],['Hải Phòng',20.86,106.68],['Cà Mau',9.18,105.15],['Quy Nhơn',13.77,109.22],['Phan Thiết',10.93,108.1]]
-const choices=[['🚗','Ô tô','car'],['🏍️','Xe máy'],['🚌','Xe buýt'],['🚲','Xe đạp','bike'],['🚶','Đi bộ','foot'],['✈️','Máy bay'],['🚆','Tàu hỏa'],['⛵','Thuyền'],['🚙','Xe SUV','car']]
+const choices=[['🚗','Ô tô','car'],['🏍️','Xe máy','motorcycle'],['🚌','Xe buýt','bus'],['🚲','Xe đạp','bike'],['🚶','Đi bộ','foot'],['✈️','Máy bay'],['🚆','Tàu hỏa'],['⛵','Thuyền'],['🚙','Xe SUV','car']]
 let ends=cities.slice(0,2), vehicle=5, via=[], target=0, dark=false, tiles
 const map=L.map('map',{zoomControl:false,maxZoom:19,minZoom:4,maxBounds:[[5.5,100.4],[24.8,118.5]],maxBoundsViscosity:1,zoomAnimation:false,markerZoomAnimation:false})
 L.control.zoom({position:'topright'}).addTo(map)
@@ -319,6 +346,8 @@ function choose(i,item){
  ends[i]=item;resetSearch();target=mode.value==="draw"?2:1-i;update()
 }
 function hint(){
+ $('pass').hidden=mode.value!=='road'
+ $('pass').textContent=target===2?'Xong':'Thêm điểm qua'
  $('hint').textContent=target===2?'Chạm bản đồ để thêm điểm trung gian.':target===0?'Chạm bản đồ để đặt điểm đi hoặc kéo ghim A.':'Chạm bản đồ để đặt điểm đến hoặc kéo ghim B.'
  for(let i=0;i<2;i++)$('pick'+i).setAttribute('aria-pressed',target===i)
 }
@@ -383,7 +412,7 @@ function render(t){
  if(!path.length)return
  if(previewDraw){previewDraw(progress);return}
  const {i,p,angle,part}=position(progress)
- passed.setLatLngs([...path.slice(0,i),p]);ride.setLatLng(p)
+ passed.setLatLngs(segments.filter(seg=>i>seg.start).map(seg=>i>seg.end?path.slice(seg.start,seg.end+1):[...path.slice(seg.start,i),p]));ride.setLatLng(p)
  const cv=ride.getElement().firstChild,c=cv.getContext('2d')
  c.clearRect(0,0,192,192);model(c,part.id,angle,96,96,146,progress,part.color)
  if($('follow').checked&&frame)map.panTo(p,{animate:false})
@@ -437,10 +466,11 @@ function loadLeg(index,zoom=false){
  resetSearch();target=l.kind==='draw'?2:0;update(zoom)
 }
 function itinerary(){
+ controls()
  $('legs').replaceChildren()
  legs.forEach((l,i)=>{
   const b=document.createElement('button')
-  b.textContent=(i+1)+'. '+stops[i][0]+' → '+stops[i+1][0]+' · '+choices[l.id][1]
+  b.textContent=(i+1)+'. '+stops[i][0]+' → '+stops[i+1][0]+' · '+choices[l.id][1]+(l.kind==='road'?' · Bám đường':'')
   b.setAttribute('aria-pressed',i===active)
   b.onclick=()=>loadLeg(i)
   $('legs').append(b)
@@ -483,28 +513,73 @@ $('in2').oninput=()=>{searchId++;$('results').replaceChildren()}
 $('find2').onclick=()=>search(2)
 $('sample').onclick=()=>{
  stops.splice(0,stops.length,cities[0],cities[6],cities[7],cities[1])
- legs=[leg(5,'arc','#f05a2a'),leg(1,'line','#087d78'),leg(6,'line','#436fc9')]
+ legs=[leg(5,'arc','#f05a2a'),leg(0,'road','#087d78'),leg(6,'line','#436fc9')]
  loadLeg(0,true)
 }
+// Valhalla uses signed deltas in millionths of a degree, latitude first.
+function decodeRoute(encoded){
+ let index=0,lat=0,lon=0
+ const result=[]
+ function delta(){
+  let val=0,shift=0,byte
+  do{
+   if(index>=encoded.length||shift>30)throw Error('Dữ liệu tuyến chưa đầy đủ.')
+   byte=encoded.charCodeAt(index++)-63
+   val|=(byte&31)<<shift;shift+=5
+  }while(byte>=32)
+  return val&1?~(val>>>1):val>>>1
+ }
+ while(index<encoded.length){
+  lat+=delta();lon+=delta()
+  result.push([lon/1e6,lat/1e6])
+ }
+ return result
+}
+let lastRouteQuery=0
+async function roadPlan(profile,locations,signal){
+ const key=JSON.stringify([profile,locations])
+ if(roadCache.has(key))return roadCache.get(key)
+ const wait=Math.max(0,lastRouteQuery+1050-Date.now())
+ if(wait)await new Promise(resolve=>setTimeout(resolve,wait))
+ signal.throwIfAborted();lastRouteQuery=Date.now()
+ const val=['motorcycle','bus'].includes(profile)
+ const requestSignal=AbortSignal.any([signal,AbortSignal.timeout(24000)])
+ const coords=locations.map(([y,x])=>x+','+y).join(';')
+ const query={locations:locations.map(([lat,lon],i)=>({lat,lon,type:i&&i<locations.length-1?'through':'break'})),costing:profile,shape_format:'polyline6',directions_type:'maneuvers',units:'kilometers'}
+ const url=val?'https://valhalla1.openstreetmap.de/route?json='+encodeURIComponent(JSON.stringify(query)):'https://routing.openstreetmap.de/routed-'+profile+'/route/v1/driving/'+coords+'?overview=full&geometries=geojson'
+ const res=await fetch(url,{signal:requestSignal,headers:val?{'X-Client-Id':'adminvsrm.github.io/minhdidau'}:{}})
+ if(!res.ok)throw Error('Không lấy được tuyến ('+res.status+'). Hãy thử lại hoặc đổi điểm.')
+ const data=await res.json()
+ const raw=val?data.trip?.legs?.flatMap(leg=>typeof leg.shape==='string'?decodeRoute(leg.shape):leg.shape?.coordinates||[]):data.routes?.[0]?.geometry?.coordinates
+ if(!raw||raw.length<2)throw Error('Không tìm được đường. Hãy đổi điểm hoặc chọn Tự vẽ.')
+ const points=raw.map(([x,y])=>[y,x])
+ if(points.some((p,i)=>i%12===0&&!vietnam(p)))throw Error('Tuyến vượt phạm vi Việt Nam.')
+ const gaps=locations.map(p=>points.reduce((d,q)=>Math.min(d,map.distance(p,q)),Infinity))
+ gaps[0]=map.distance(locations[0],points[0])
+ gaps[gaps.length-1]=map.distance(locations.at(-1),points.at(-1))
+ const gap=Math.max(...gaps)
+ if(gap>500)throw Error('Có điểm cách đường hơn 500 m. Hãy đưa ghim lại gần đường.')
+ const plan={points,gap,source:val?'Valhalla':'OSRM',duration:val?data.trip.summary.time:data.routes[0].duration}
+ if(roadCache.size>=30)roadCache.delete(roadCache.keys().next().value)
+ roadCache.set(key,plan)
+ return plan
+}
+$('road').onclick=()=>{
+ if(!choices[vehicle][2])vehicle=0
+ mode.value='road';changeMode()
+}
+$('pass').onclick=()=>{
+ stop();leaveCinema();target=target===2?0:2;hint()
+}
+
 async function geometry(l,a,b,signal){
- if(map.distance(a,b)<1&&!(l.kind==='draw'&&l.via.length))throw Error('Hai điểm liền kề phải khác nhau.')
+ if(map.distance(a,b)<1&&!(['draw','road'].includes(l.kind)&&l.via.length))throw Error('Hai điểm liền kề phải khác nhau.')
  if(l.kind==='arc')return arc(a,b)
  if(l.kind==='draw')return [a,...l.via,b]
  if(l.kind!=='road')return [a,b]
- const profile=choices[l.id][2]
- const coords=[a,b].map(([y,x])=>x+','+y).join(';')
- const key=profile+coords
- if(!roadCache.has(key)){
-  const res=await fetch('https://routing.openstreetmap.de/routed-'+profile+'/route/v1/driving/'+coords+'?overview=full&geometries=geojson',{signal:AbortSignal.any([signal,AbortSignal.timeout(17000)])})
-  const r=(await res.json()).routes?.[0]
-  if(!r)throw Error('Không tìm được đường. Hãy đổi điểm hoặc chọn Tự vẽ.')
-  if(r.geometry.coordinates.some(([x,y],i)=>i%12===0&&!vietnam([y,x])))throw Error('Tuyến vượt phạm vi Việt Nam.')
-  if(roadCache.size>30)roadCache.delete(roadCache.keys().next().value)
-  roadCache.set(key,{duration:r.duration,points:r.geometry.coordinates.map(([x,y])=>[y,x])})
- }
- const road=roadCache.get(key)
- l.duration=road.duration
- return [a,...road.points,b]
+ const road=await roadPlan(choices[l.id][2],[a,...l.via,b],signal)
+ l.duration=road.duration;l.source=road.source;l.gap=road.gap
+ return road.points
 }
 async function update(zoom=true){
  leaveCinema();request?.abort();stop();marks.clearLayers();path=[];segments=[];render(0)
@@ -514,10 +589,12 @@ async function update(zoom=true){
  stops[active]=ends[0];stops[active+1]=ends[1]
  adding=false;itinerary()
  for(const line of [track,route,passed])line.setLatLngs([])
- $('edit').hidden=l.kind!=='draw'
+ $('edit').hidden=!['draw','road'].includes(l.kind)
+ $('road').setAttribute('aria-pressed',l.kind==='road')
+ $('roadHelp').textContent=l.kind==='road'?(l.id===2?'Định tuyến xe buýt theo mạng đường, không theo lịch tuyến công cộng.':'Định tuyến theo mạng đường. Thêm điểm qua để điều chỉnh lộ trình.'):(choices[vehicle][2]?'':'Bấm Bám đường thực tế để chuyển sang ô tô.')
  $('undo').disabled=$('clear').disabled=!via.length
  $('retry').hidden=true
- mode.options[1].disabled=!choices[vehicle][2]
+ mode.options[1].disabled=false
  Array.from($('vehicles').children).forEach((el,i)=>el.setAttribute('aria-pressed',i===vehicle))
  hint()
  stops.forEach(([name,...p],i)=>{
@@ -528,7 +605,7 @@ async function update(zoom=true){
    b.bindTooltip(span);b.on('click',()=>loadLeg(Math.min(i,legs.length-1)))
   }
  })
- if(l.kind==='draw')via.forEach((p,i)=>pin(p,i+2))
+ if(['draw','road'].includes(l.kind))via.forEach((p,i)=>pin(p,i+2))
  $('watch').disabled=$('export').disabled=play.disabled=$('seek').disabled=true;$('km').textContent='—'
  if(zoom)fit()
  const parts=[],points=[]
@@ -543,13 +620,14 @@ async function update(zoom=true){
    $('retry').hidden=false;return
   }
   if(controller.signal.aborted)return
-  const start=Math.max(0,points.length-1)
-  for(const p of pts)if(!points.length||map.distance(p,points.at(-1))>.01)points.push(p)
+  const start=points.length
+  for(const p of pts)if(points.length===start||map.distance(p,points.at(-1))>.01)points.push(p)
   if(points.length<=start+1){$('note').textContent='Chặng '+(i+1)+' quá ngắn.';return}
   parts.push({start,end:points.length-1,part})
  }
  path=points;segments=parts;lengths=[0]
- for(let i=1;i<path.length;i++)lengths.push(lengths[i-1]+map.distance(path[i-1],path[i]))
+ const starts=new Set(parts.map(seg=>seg.start))
+ for(let i=1;i<path.length;i++)lengths.push(lengths[i-1]+(starts.has(i)?0:map.distance(path[i-1],path[i])))
  const dist=lengths.at(-1)
  let weight=0
  for(const seg of segments){
@@ -559,8 +637,10 @@ async function update(zoom=true){
  }
  for(const seg of segments){seg.from/=weight;seg.to/=weight}
  $('km').textContent=km(dist)
- $('note').textContent='Chặng '+(active+1)+' / '+legs.length+' · '+km(parts[active].distance)+' · '+(l.kind==='road'?Math.floor(l.duration/3600)+' giờ '+Math.floor(l.duration%3600/60)+' phút theo OSRM':'Tuyến mô phỏng')
- track.setLatLngs(path);route.setLatLngs(path)
+ $('note').textContent='Chặng '+(active+1)+' / '+legs.length+' · '+km(parts[active].distance)+' · '+(l.kind==='road'?Math.floor(l.duration/3600)+' giờ '+Math.floor(l.duration%3600/60)+' phút · '+l.source+' · độ lệch ghim tối đa '+Math.ceil(l.gap)+' m':'Tuyến mô phỏng')
+ const routes=parts.map(seg=>path.slice(seg.start,seg.end+1))
+ track.setLatLngs(routes);route.setLatLngs(routes)
+ route.setStyle({dashArray:legs.every(p=>p.kind==='road')?null:'5 10'})
  if(legs.length>1)L.polyline(path.slice(parts[active].start,parts[active].end+1),{color:l.color,weight:4,interactive:false}).addTo(marks)
  ride=L.marker(path[0],{interactive:false,zIndexOffset:1000,icon:L.divIcon({className:'ride',iconSize:[96,96],html:'<canvas width="192" height="192" style="width:96px;height:96px"></canvas>'})}).addTo(marks)
  if(zoom)fit()
@@ -581,14 +661,15 @@ function position(t){
  const d=map.project(b,17).subtract(map.project(a,17))
  return {p,i,n,k,part:seg.part,angle:Math.atan2(d.y,d.x)}
 }
-function changeMode(){target=mode.value==='draw'?2:0;update()}
+function changeMode(){if(mode.value==='road'&&!choices[vehicle][2])vehicle=0;target=mode.value==='draw'?2:0;update()}
 // Orthographic projection of low-poly solids. X points forward, Z upward.
-function model(ctx,id,angle,x,y,size,t,color){
+function model(ctx,id,angle,x,y,size,t,color,pitch=Math.PI/4){
+ const cosP=Math.cos(pitch),sinP=Math.sin(pitch)
  const ca=Math.cos(angle),sa=Math.sin(angle),faces=[]
  const glass='#294457',white='#f8fcff',rubber='#24303b',metal='#c2d1d9',gold='#ffc34d'
  function project([a,b,z]){
   const depth=a*sa+b*ca
-  return [a*ca-b*sa,depth*.69-z*.724,depth*.724+z*.69]
+  return [a*ca-b*sa,depth*cosP-z*sinP,depth*sinP+z*cosP]
  }
  function face(points,fill,light=1){
   const p=points.map(project)
@@ -768,7 +849,218 @@ async function mosaic(ctx,w,h,z,origin,dem,signal){
  }
  await Promise.all(Array.from({length:6},worker))
 }
-// Orthographic height field. Decode Terrarium before interpolation to avoid RGB carry artifacts.
+// Camera angles are clockwise from geographic north. Pitch is measured from nadir.
+const rad=Math.PI/180, clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
+const wrap=x=>((x%360)+360)%360
+const ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)}
+const arcMix=(a,b,t)=>a+(wrap(b-a+180)-180)*t
+
+let lastPose=null
+function shotAt(i,u){
+ const seg=segments[i]
+ const a=map.project(path[seg.start],16),b=map.project(path[seg.end],16)
+ let heading=Math.atan2(b.x-a.x,a.y-b.y)/rad
+ const selected=seg.part.shot||'auto'
+ const shot=selected==='auto'?['chase','side','orbit','wide'][i%4]:selected
+ if(seg.part.kind==='road'&&['chase','side'].includes(shot)){
+  const sample=v=>map.project(position(seg.from+clamp(v,0,.99999)*(seg.to-seg.from)).p,16)
+  let vx=0,vy=0
+  for(let j=-3;j<=3;j++){
+   const f=Math.min(.91,u)+j*.012,start=sample(f-.038),end=sample(f+.038)
+   vx+=end.x-start.x;vy+=end.y-start.y
+  }
+  if(Math.hypot(vx,vy)>1)heading=Math.atan2(vx,-vy)/rad
+ }
+ const m=shot==='orbit'?ease((u-.12)/.76):ease(u)
+ let yaw=heading,tilt=44,height=100
+ if(shot==='chase'){yaw+=-18+34*m;tilt=55-13*m;height=118-42*m}
+ if(shot==='side'){yaw+=73+36*m;tilt=47+9*Math.sin(Math.PI*m);height=88+14*m}
+ if(shot==='orbit'){yaw+=360*m;tilt=38+13*Math.sin(Math.PI*m);height=98+20*Math.cos(2*Math.PI*m)}
+ if(shot==='wide'){yaw=heading-48+76*m;tilt=16+14*m;height=156-25*m}
+ return {yaw,tilt,height}
+}
+function cameraAt(t,n){
+ const yaw=Number($('yaw').value),tilt=Number($('pitch').value),height=Number($('height').value)
+ if(!$('autoCam').checked)return {yaw,tilt,height}
+ const seg=segments[n],u=clamp((t-seg.from)/(seg.to-seg.from),0,1)
+ const current=shotAt(n,u)
+ // A shared transition interval straddles each stop, even for unequal legs.
+ for(const k of [n-1,n]){
+  if(k<0||k+1>=segments.length)continue
+  const a=segments[k],b=segments[k+1],r=.18*Math.min(a.to-a.from,b.to-b.from)
+  if(Math.abs(t-a.to)>r)continue
+  const blend=ease((t-a.to+r)/(2*r))
+  const start=shotAt(k,clamp((t-a.from)/(a.to-a.from),0,1))
+  const end=shotAt(k+1,clamp((t-b.from)/(b.to-b.from),0,1))
+  const left=shotAt(k,1).yaw,right=shotAt(k+1,0).yaw
+  const x=left+arcMix(0,start.yaw-left,1)
+  const y=arcMix(left,right,1)+arcMix(0,end.yaw-right,1)
+  current.yaw=x+(y-x)*blend
+  current.tilt=start.tilt+(end.tilt-start.tilt)*blend
+  current.height=start.height+(end.height-start.height)*blend
+ }
+ return {yaw:current.yaw+yaw,tilt:clamp(current.tilt+tilt-45,0,68),height:clamp(current.height*height/100,35,245)}
+}
+function controls(){
+ const auto=$('autoCam').checked
+ $('shot').disabled=!auto
+ $('shot').value=getLeg().shot||'auto'
+ $('shotLabel').textContent='Góc quay chặng '+(active+1)
+ $('yawLabel').textContent=auto?'Xoay thêm':'Hướng nhìn'
+ $('pitchLabel').textContent=auto?'Chỉnh nghiêng':'Góc nghiêng'
+ $('yawOut').textContent=$('yaw').value+'°'
+ const v=Number($('pitch').value)-(auto?45:0)
+ $('pitchOut').textContent=(auto&&v>0?'+':'')+v+'°'
+ $('heightOut').textContent=$('height').value+'%'
+ $('camTip').textContent=auto?'Máy tự chuyển góc ở điểm dừng. Các thanh chỉnh áp dụng cho cả phim.':'Kéo phim để xoay và nghiêng. Cuộn hoặc chụm hai ngón để đổi độ cao.'
+}
+function refreshCamera(){
+ controls()
+ if(previewDraw)previewDraw(progress)
+}
+function setManual(){
+ if(!$('autoCam').checked)return
+ $('autoCam').checked=false
+ if(lastPose){
+  $('yaw').value=Math.round(wrap(lastPose.yaw))
+  $('pitch').value=Math.round(lastPose.tilt)
+  $('height').value=Math.round(lastPose.height)
+ }
+ controls()
+}
+function restoreAuto(){
+ $('autoCam').checked=true
+ $('yaw').value=0;$('pitch').value=45;$('height').value=100
+}
+$('autoCam').onchange=()=>{
+ if($('autoCam').checked)restoreAuto()
+ else if(lastPose){$('autoCam').checked=true;setManual()}
+ refreshCamera()
+}
+$('shot').onchange=()=>{getLeg().shot=$('shot').value;refreshCamera()}
+for(const k of ['yaw','pitch','height'])$(k).oninput=refreshCamera
+$('resetCam').onclick=()=>{
+ $('yaw').value=0;$('pitch').value=45;$('height').value=100
+ $('autoCam').checked=true;getLeg().shot='auto';refreshCamera()
+}
+$('toggleCam').onclick=()=>{if($('autoCam').checked)setManual();else restoreAuto();refreshCamera()}
+const pointers=new Map(),screen5=$('screen')
+const span=()=>{const [a,b]=[...pointers.values()];return Math.max(1,Math.hypot(b[0]-a[0],b[1]-a[1]))}
+screen5.onpointerdown=e=>{
+ if(!previewDraw||e.button!==0)return
+ screen5.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY])
+}
+screen5.onpointermove=e=>{
+ if(!previewDraw||!pointers.has(e.pointerId))return
+ const [x,y]=pointers.get(e.pointerId),two=pointers.size===2,gap=two?span():0
+ if(x===e.clientX&&y===e.clientY)return
+ setManual();pointers.set(e.pointerId,[e.clientX,e.clientY])
+ if(two)$('height').value=+$('height').value*gap/span()
+ else{
+  $('yaw').value=wrap(+$('yaw').value+(e.clientX-x)*360/screen5.clientWidth)
+  $('pitch').value=+$('pitch').value+(e.clientY-y)*115/screen5.clientHeight
+ }
+ refreshCamera()
+}
+screen5.onlostpointercapture=screen5.onpointerup=screen5.onpointercancel=e=>pointers.delete(e.pointerId)
+screen5.onwheel=e=>{
+ if(!previewDraw)return
+ e.preventDefault();setManual()
+ $('height').value=+$('height').value*Math.exp(clamp(e.deltaY*.0015,-.3,.3));refreshCamera()
+}
+screen5.onkeydown=e=>{
+ if(!previewDraw||!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','+','=','-'].includes(e.key))return
+ e.preventDefault();setManual()
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight')$('yaw').value=wrap(+$('yaw').value+(e.key==='ArrowRight'?5:-5))
+ else if(e.key.startsWith('Arrow'))$('pitch').value=+$('pitch').value+(e.key==='ArrowUp'?-3:3)
+ else $('height').value=+$('height').value+(e.key==='-'?5:-5)
+ refreshCamera()
+}
+// Textured elevation mesh with a perspective camera and a software depth buffer.
+// No WebGL context is needed to export the same view to WebCodecs.
+function terrainRenderer(texture,high,W,H,preview){
+ const w=texture.width,h=texture.height,src=texture.getContext('2d').getImageData(0,0,w,h)
+ const pixels=new Uint32Array(src.data.buffer)
+ const ratio=preview ? .75 : 1,sw=Math.round(W*ratio),sh=Math.round(H*ratio)
+ const buffer=surface(sw,sh),ctx=buffer.getContext('2d')
+ const rgba=ctx.createImageData(sw,sh),out=new Uint32Array(rgba.data.buffer),depth=new Float32Array(out.length)
+ const bg=dark?0xff35271b:0xffefe7dd
+ // Keep compass lighting fixed in world space.
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const k=(y*w+x)*4
+  const light=clamp(1+.28*(high(x+1,y+1)-high(x-1,y-1)),.53,1.23)
+  const edge=clamp(Math.min(x,w-1-x,y,h-1-y)/(.055*h),0,1)
+  for(let channel=0;channel<3;channel++){
+   const v=src.data[k+channel]*light
+   src.data[k+channel]=v*edge+((bg>>>(channel*8))&255)*(1-edge)
+  }
+ }
+ texture.width=1
+ const cols=preview?144:Math.min(440,Math.round(w/6)),rows=Math.round(cols*h/w)
+ const verts=[]
+ for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+  const u=i*(w-1)/cols,v=j*(h-1)/rows
+  verts.push({u,v,z:high(u,v),x:0,y:0,q:0,uq:0,vq:0})
+ }
+ function triangle(a,b,c){
+  if(a.q<=0||b.q<=0||c.q<=0)return
+  if(a.y>b.y){const d=a;a=b;b=d}
+  if(b.y>c.y){const d=c;c=b;b=d}
+  if(a.y>b.y){const d=a;a=b;b=d}
+  if(c.y<=0||a.y>=sh||Math.max(a.x,b.x,c.x)<0||Math.min(a.x,b.x,c.x)>=sw)return
+  const ab=b.y-a.y,ac=c.y-a.y,bc=c.y-b.y
+  const det=(b.x-a.x)*ac-(c.x-a.x)*ab
+  if(Math.abs(det)<1e-6)return
+  const dq=((b.q-a.q)*ac-(c.q-a.q)*ab)/det
+  const du=((b.uq-a.uq)*ac-(c.uq-a.uq)*ab)/det
+  const dv=((b.vq-a.vq)*ac-(c.vq-a.vq)*ab)/det
+  const yend=Math.min(sh,Math.ceil(c.y))
+  for(let y=Math.max(0,Math.ceil(a.y));y<yend;y++){
+   const r=(y-a.y)/ac,x0=a.x+r*(c.x-a.x)
+   const x1=y<b.y?a.x+(y-a.y)*(b.x-a.x)/ab:b.x+(y-b.y)*(c.x-b.x)/bc
+   const start=Math.max(0,Math.ceil(Math.min(x0,x1))),end=Math.min(sw,Math.ceil(Math.max(x0,x1)))
+   if(start>=end)continue
+   let q=a.q+r*(c.q-a.q)+(start-x0)*dq
+   let u=a.uq+r*(c.uq-a.uq)+(start-x0)*du
+   let v=a.vq+r*(c.vq-a.vq)+(start-x0)*dv
+   for(let k=y*sw+start,last=y*sw+end;k<last;k++,q+=dq,u+=du,v+=dv){
+    if(q<=depth[k])continue
+    depth[k]=q
+    const ix=(u/q+.5)|0,iy=(v/q+.5)|0
+    out[k]=pixels[iy*w+ix]
+   }
+  }
+ }
+ return (g,cam,focus)=>{
+  depth.fill(0);out.fill(bg)
+  const yaw=cam.yaw*rad,pitch=cam.tilt*rad
+  const ca=Math.cos(yaw),sa=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch)
+  const f=H*1.16,dist=H*.62*(cam.height/100)/cp
+  function project(p,scale){
+   const dx=p.u-focus[0],dy=p.v-focus[1],dz=p.z-focus[2]
+   const right=dx*ca+dy*sa,forward=dy*ca-dx*sa
+   const d=dist-forward*sp-dz*cp
+   p.q=d>dist*.055?1/d:0
+   p.x=scale*(W*.5+right*f*p.q)
+   p.y=scale*(H*.52+(forward*cp-dz*sp)*f*p.q)
+   p.uq=p.u*p.q;p.vq=p.v*p.q
+  }
+  for(const p of verts)project(p,ratio)
+  const stride=cols+1
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+   const k=j*stride+i
+   triangle(verts[k],verts[k+1],verts[k+stride])
+   triangle(verts[k+1],verts[k+stride+1],verts[k+stride])
+  }
+  ctx.putImageData(rgba,0,0);g.drawImage(buffer,0,0,W,H)
+  return ([u,v,z])=>{
+   const p={u,v,z};project(p,1)
+   return p.q?[p.x,p.y]:[-W,-H]
+  }
+ }
+}
+
+// Elevation field. Decode Terrarium before interpolation to avoid RGB carry artifacts.
 async function terrainImage(texture,z,origin,signal){
  const {width:w,height:h}=texture
  const step=2**(z-Math.min(14,Math.max(4,z-1)))
@@ -785,53 +1077,27 @@ async function terrainImage(texture,z,origin,signal){
  dem.width=1
  const dx=origin.x/step-Math.floor(origin.x/step),dy=origin.y/step-Math.floor(origin.y/step)
  const meters=156543*Math.cos(map.unproject(origin.add([w/2,h/2]),z).lat*Math.PI/180)/2**z
- const strength=Math.min(.109*h/peak,Math.max(.85/meters,.024*h/1000))*Number($('relief').value)
+ const strength=Math.min(.058*h/peak,Math.max(.85/meters,.013*h/1000))*Number($('relief').value)
  function high(x,y){
   const u=Math.min(dw-1.001,Math.max(0,x/step+dx)),v=Math.min(dh-1.001,Math.max(0,y/step+dy))
   const a=u|0,b=v|0,i=b*dw+a,r=u-a,s=v-b
   return ((heights[i]*(1-r)+heights[i+1]*r)*(1-s)+(heights[i+dw]*(1-r)+heights[i+dw+1]*r)*s)*strength
  }
- const ctx=texture.getContext('2d'),src=ctx.getImageData(0,0,w,h).data
- const oh=Math.floor(.74*h),out=surface(w,oh),c=out.getContext('2d'),im=c.createImageData(w,oh),dst=im.data
- const prev=new Int32Array(w);prev.fill(-1)
- const projectY=(x,y)=>y*.74-high(x,y)
- // Back to front scan conversion fills visible cliff faces and hides terrain behind ridges.
- for(let y=0;y<h;y++){
-  if(y%256===0){signal.throwIfAborted();await new Promise(r=>setTimeout(r,0))}
-  let west=high(0,y)
-  for(let x=0;x<w;x++){
-   const height=high(x,y),px=(y*w+x)*4
-   const py=Math.round(.74*y-height)
-   const light=Math.min(1.22,Math.max(.46,1+(height-west)*.48+(height-high(x,y-1))*.38))
-   west=height
-   for(let j=Math.max(0,Math.min(py,prev[x]+1));j<=py&&j<oh;j++){
-    const k=(j*w+x)*4
-    dst[k]=src[px]*light;dst[k+1]=src[px+1]*light;dst[k+2]=src[px+2]*light;dst[k+3]=255
-   }
-   prev[x]=py
-  }
- }
- // Extend only the near edge, outside the framed route.
- for(let x=0;x<w;x++)for(let y=Math.max(1,prev[x]+1);y<oh;y++){
-  const i=(w*y+x)*4
-  for(let k=0;k<4;k++)dst[i+k]=dst[i+k-4*w]
- }
- c.putImageData(im,0,0);texture.width=1
- return {image:out,projectY}
+ return high
 }
 async function scene(canvas,signal){
  const terrain=$('terrain').checked,follow=$('follow').checked
  const W=canvas.width,H=canvas.height
- const w=W,h=Math.ceil(H*(terrain?1.62:1.04))
+ const w=W,h=Math.ceil(H*1.68)
  const texture=surface(w,h),ctx=texture.getContext('2d',{willReadFrequently:terrain})
  const g=canvas.getContext('2d'),s=H/720
  let z=18,bounds
  for(;z>3;z--){
   bounds=L.bounds(path.map(p=>map.project(p,z)))
   const size=bounds.getSize()
-  if(size.x<=w*.73&&size.y<=h*(terrain?.48:.62))break
+  if(size.x<=w*.52&&size.y<=h*.51)break
  }
- const origin=bounds.getCenter().subtract([w/2,h*(terrain?.51:.49)]).round()
+ const origin=bounds.getCenter().subtract([w/2,h*.5]).round()
  const center=map.unproject(origin.add([w/2,h/2]),z)
  ctx.fillStyle=dark?'#1e3340':'#dbe9ec';ctx.fillRect(0,0,w,h)
  let vector=usingVF&&h<=4096
@@ -844,17 +1110,17 @@ async function scene(canvas,signal){
   await mosaic(ctx,w,h,z,origin,false,signal)
   ctx.filter='none'
  }
- let image=texture,projectY=(x,y)=>y
+ let high=()=>0
  if(terrain){
   $(signal===previewJob?.signal?'busy':'status').textContent='Đang dựng địa hình 3D…'
-  ;({image,projectY}=await terrainImage(texture,z,origin,signal))
+  high=await terrainImage(texture,z,origin,signal)
  }
  function pixel(p){
   const q=map.project(p,z).subtract(origin)
-  return [q.x,projectY(q.x,q.y)]
+  return [q.x,q.y,high(q.x,q.y)]
  }
  const coords=path.map(pixel)
- const base=image.getContext('2d')
+ const base=ctx
  // Densify long segments so lines and vehicles follow the same elevation surface.
  const strips=segments.map(seg=>{
   const line=new Path2D()
@@ -872,27 +1138,26 @@ async function scene(canvas,signal){
   base.strokeStyle=segments[i].part.color;base.lineWidth=4*s;base.stroke(line)
  })
  const pins=[coords[0],...segments.map(seg=>coords[seg.end])]
+ const isPreview=canvas===$('screen')
+ const drawWorld=terrainRenderer(texture,high,W,H,isPreview)
  const credit=(vector?'Vietflex · OpenFreeMap · © OpenMapTiles · © OpenStreetMap':'Vietflex OpenMap · TEDP')+(terrain?'  |  DEM © Mapzen · AWS Terrain Tiles':'')
  const text=(label,x,y,max,font,color,align='center')=>{
   g.font='600 '+font*s+'px "Be Vietnam Pro",sans-serif';g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.fillText(label,x,y,max)
  }
- const clamp=(x,min,max)=>Math.max(min,Math.min(max,x))
- function cameraPoint(t){
-  const p=pixel(position(clamp(t,0,1)).p)
-  return p
- }
+ const mid=pixel([center.lat,center.lng])
  return t=>{
-  const {p,angle,n,part}=position(t),[px,py]=pixel(p)
-  const ramp=Math.min(1,t*9,(1-t)*9),zoom=1+(follow?1.35*ramp*ramp*(3-2*ramp):0)
-  const cw=W/zoom,ch=H/zoom
-  const before=cameraPoint(t-.009),after=cameraPoint(t+.013)
-  const cx=clamp((px*2+before[0]+after[0])/4,cw/2,w-cw/2)
-  const cy=clamp((py*2+before[1]+after[1])/4,ch/2,Math.max(ch/2,image.height-ch/2-(terrain?H*.14:0)))
-  const left=cx-cw/2,top=cy-ch/2
-  const X=x=>(x-left)*zoom,Y=y=>(y-top)*zoom
-  g.drawImage(image,left,top,cw,ch,0,0,W,H)
-  for(const [i,[u,v]] of pins.entries()){
-   const x=X(u),y=Y(v)
+  const {p,angle,n,part}=position(t),pos=pixel(p)
+  const cam=cameraAt(t,n)
+  if(isPreview){
+   lastPose={...cam}
+   $('toggleCam').textContent=$('autoCam').checked?'Tự động':'Tự do'
+   $('pose').textContent='Chặng '+(n+1)+'   ·   '+Math.round(wrap(cam.yaw))+'°   /   '+Math.round(cam.tilt)+'°   /   '+Math.round(cam.height)+'%'
+  }
+  const focus=follow?pos:mid
+  if(!follow)cam.height*=1.48
+  const project=drawWorld(g,cam,focus)
+  for(const [i,pin] of pins.entries()){
+   const [x,y]=project(pin)
    if(x<0||x>W||y<0||y>H)continue
    g.fillStyle='#123840';g.strokeStyle='white';g.lineWidth=2*s
    g.beginPath();g.arc(x,y,13*s,0,Math.PI*2);g.fill();g.stroke()
@@ -906,7 +1171,8 @@ async function scene(canvas,signal){
     text(stops[i][0],lx,ly,width-12*s,15,'#163a41')
    }
   }
-  model(g,part.id,angle,X(px),Y(py),88*s,t,part.color)
+  const [px,py]=project(pos)
+  model(g,part.id,angle-cam.yaw*rad,px,py,88*s,t,part.color,cam.tilt*rad)
   g.fillStyle='#102e39ed';g.beginPath();g.roundRect(W*.22,16*s,W*.56,45*s,15*s);g.fill()
   text((n+1)+' / '+legs.length+'   ·   '+stops[n][0]+' → '+stops[n+1][0]+'   ·   '+choices[part.id][1],W/2,39*s,W*.53,19,'white')
   g.fillStyle='#fff';g.fillRect(0,H-30*s,W,30*s)
@@ -916,6 +1182,8 @@ async function scene(canvas,signal){
  }
 }
 function leaveCinema(){
+ pointers.clear();lastPose=null;$('pose').textContent=''
+
  previewJob?.abort();previewJob=null;previewDraw=null
  $('cinema').hidden=true;$('screen').width=1
 }
@@ -975,7 +1243,7 @@ choices.forEach(([icon,name,profile],i)=>{
  model(btn.firstChild.getContext('2d'),i,-.58,66,56,111,.02,['#ed552e','#129978','#ffb336','#1a91d6','#ea5f33','#197fc4','#c75746','#2f87b6','#006a59'][i])
  btn.onclick=()=>{
  vehicle=i
- if(mode.value!=='draw')mode.value=profile?'road':i===5?'arc':'line'
+ if(profile||mode.value!=='draw')mode.value=profile?'road':i===5?'arc':'line'
  changeMode()
  };$('vehicles').append(btn)
 })
