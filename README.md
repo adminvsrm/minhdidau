@@ -4,6 +4,18 @@ Phát triển bởi **Long Ngo** · [MIT](LICENSE)
 
 **[Mở ứng dụng trên GitHub Pages](https://adminvsrm.github.io/minhdidau/)** · Không cần đăng nhập
 
+## Điều khiển bằng giọng nói tiếng Việt
+
+Bấm nút micro nổi, cho phép dùng micro và đợi **Đang nghe**. Nói một câu, sau đó ngừng khoảng 1,5 giây hoặc nhấn lại micro. Mỗi lượt tối đa khoảng 16 giây. Trình duyệt nhận dạng, chọn điểm đi và điểm đến, tính đường và tự phát trên bản đồ. Mỗi lệnh thành công thay hành trình hiện tại bằng một chặng. Chọn **Hoàn tác** để khôi phục hành trình ngay trước lệnh đó.
+
+- “Đi từ Bến Tre đến Vĩnh Long bằng ô tô.”
+- “Từ Sài Gòn tới Cần Thơ bằng xe máy.”
+- “Bay từ Hà Nội đến Đà Nẵng.”
+
+Mặc định đi bằng ô tô. Máy bay, tàu hỏa và thuyền dùng tuyến mô phỏng. Nếu có nhiều kết quả, chọn địa danh phù hợp. Bấm **Giọng nói** để nhập hoặc sửa câu rồi chọn **Thực hiện**. Kéo nút mic bằng chuột hoặc chạm giữ rồi kéo. Có thể dùng các phím mũi tên khi nút được chọn. Vị trí được lưu trong trình duyệt.
+
+Ứng dụng dùng [TinyASR](https://github.com/dkaraush/tinyasr) qua WebAssembly. Tệp nhận dạng, Silero VAD và mô hình tiếng Việt (khoảng 35 MB nén riêng mô hình) được tải từ máy chủ GitHub Pages của TinyASR khi bắt đầu dùng mic. Cần trình duyệt hiện đại hỗ trợ WebAssembly, Web Audio và micro qua HTTPS. Ứng dụng xử lý âm thanh cục bộ, không gửi bản ghi lên máy chủ. Tên địa điểm ngoài danh sách cục bộ và tọa độ định tuyến có thể được gửi cho dịch vụ bản đồ nêu bên dưới. Không có chế độ nghe liên tục.
+
 ## Dựng hành trình nhiều chặng
 
 1. Bấm **Mẫu 3 chặng** để thử TP.HCM → Đà Lạt → Nha Trang → Đà Nẵng. Nút mẫu thay thế hành trình hiện tại. Chặng ô tô Đà Lạt – Nha Trang dùng mạng đường thực tế. Máy bay và tàu hỏa đi theo đường mô phỏng.
@@ -51,4 +63,4 @@ Chọn **Việt Nam** để xem toàn quốc hoặc **Vừa tuyến** để căn
 
 ## Giấy phép
 
-© 2026 Long Ngo. [MIT](LICENSE) áp dụng cho mã ứng dụng do Long Ngo phát triển. Leaflet giữ giấy phép BSD được nhúng trong HTML. Phông chữ, thư viện, hình ảnh và dữ liệu bản đồ của bên thứ ba tuân theo giấy phép và điều khoản của từng nhà cung cấp.
+© 2026 Long Ngo. [MIT](LICENSE) áp dụng cho mã ứng dụng do Long Ngo phát triển. Leaflet giữ giấy phép BSD được nhúng trong HTML. TinyASR và mô hình sử dụng [Apache 2.0](https://github.com/dkaraush/tinyasr/blob/main/LICENSE), Silero VAD sử dụng MIT. Phông chữ, thư viện, hình ảnh và dữ liệu bản đồ của bên thứ ba tuân theo giấy phép và điều khoản của từng nhà cung cấp.
