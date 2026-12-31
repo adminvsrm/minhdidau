@@ -210,10 +210,10 @@ footer{bottom:36px}
 </button>
 <section id="speechBox" aria-label="Điều khiển giọng nói" hidden>
 <div class="row"><b>Hành trình bằng giọng nói</b><button id="voiceClose" aria-label="Đóng giọng nói">Đóng</button></div>
-<p id="voiceState" role="status" aria-live="polite">Thử nói “Đi từ Bến Tre đến Vĩnh Long bằng ô tô”.</p>
-<input id="voiceText" maxlength="240" aria-label="Lệnh hành trình" placeholder="Đi từ Bến Tre đến Vĩnh Long">
+<p id="voiceState" role="status" aria-live="polite">Thử nói “Đi từ Bến Tre đến Cần Thơ bằng xe máy”.</p>
+<input id="voiceText" maxlength="240" aria-label="Lệnh hành trình" placeholder="Đi từ Bến Tre đến Cần Thơ bằng xe máy">
 <div id="voiceChoices"></div>
-<div class="row"><button id="speakNow">Bắt đầu nói</button><button id="voiceRun">Thực hiện</button><button id="voiceUndo" hidden>Hoàn tác</button></div>
+<div class="row"><button id="speakNow">Bắt đầu nói</button><button id="voiceRun">Chạy lệnh nhập</button><button id="voiceUndo" hidden>Hoàn tác</button></div>
 </section>
 
 <script defer src="https://vietflexmap.github.io/openmap/plugins/basemaps.js"></script>
@@ -1369,7 +1369,7 @@ function wordsForRoute(raw){
   if(intro)start=intro[0].trim().split(' ').length
  }
  let split=keys.findIndex((w,i)=>i>start&&['den','toi','sang'].includes(w))
- if(split<0)throw Error('Hãy nói “Đi từ Bến Tre đến Vĩnh Long bằng ô tô”.')
+ if(split<0)throw Error('Hãy nói “Đi từ Bến Tre đến Cần Thơ bằng xe máy”.')
  let end=tokens.length
  const suffix=keys.findIndex((word,i)=>i>split+1&&['bang','voi','nhe','nha','giup','dum'].includes(word))
  if(suffix!==-1)end=suffix
@@ -1409,7 +1409,7 @@ function localVoicePlace(name){
  function cancel(){
   generation++;clearTimeout(timer);job?.abort();job=null
   shutdownMic?.();shutdownMic=null;manualEnd=null
-  if(phase==='loading'||phase==='decode'){worker?.terminate();worker=null;loaded=false}
+  if(!loaded||phase==='decode'){worker?.terminate();worker=null;loaded=false}
   voiceList.replaceChildren();state('idle')
  }
  function hide(){cancel();box.hidden=true;mic.setAttribute('aria-expanded','false')}
@@ -1539,7 +1539,7 @@ function localVoicePlace(name){
    if(map.distance(coord(a),coord(b))<1)throw Error('Điểm đi và điểm đến trùng nhau. Hãy thử lại.')
    const kind=choices[cmd.id][2]?'road':cmd.id===5?'arc':'line'
    const part=leg(cmd.id,kind,$('color').value)
-   status('Đang dựng tuyến '+a[0]+' → '+b[0]+'…')
+   status((kind==='road'?'Đang tìm đường thực tế ':'Đang dựng tuyến ')+a[0]+' → '+b[0]+'…')
    // Keep the previous itinerary intact until a valid route is available.
    await geometry(part,coord(a),coord(b),signal);signal.throwIfAborted()
    undo=snapshot();$('voiceUndo').hidden=false
@@ -1547,8 +1547,9 @@ function localVoicePlace(name){
    const success=await loadLeg(0,true)
    if(!current(id))return
    if(!success)throw Error('Không dựng được tuyến. Hãy sửa điểm hoặc hoàn tác.')
-   status(a[0]+' → '+b[0]+' · '+choices[cmd.id][1]+' · '+$('km').textContent+(kind==='road'?'':' · Mô phỏng'))
+   status(a[0]+' → '+b[0]+' · '+choices[cmd.id][1]+' · '+$('km').textContent+(kind==='road'?' · Bám đường thực tế':' · Mô phỏng'))
    play.click()
+   if(frame){box.hidden=true;mic.setAttribute('aria-expanded','false')}
   }catch(e){
    if(current(id))status(e instanceof TypeError?'Không kết nối được dịch vụ bản đồ. Kiểm tra mạng rồi thử lại.':e.message)
   }finally{if(current(id)){state('idle');job=null}}
@@ -1620,7 +1621,7 @@ function localVoicePlace(name){
    processor.onaudioprocess=e=>accept(e.inputBuffer.getChannelData(0).slice())
   }
   src.connect(processor);processor.connect(audio.destination)
-  state('record');status('Đang nghe… Nói “Đi từ Bến Tre đến Vĩnh Long”. Ngừng nói hoặc bấm mic để kết thúc.')
+  state('record');status('Đang nghe… Nói xong, bạn chỉ cần ngừng vài giây để tự chạy mô phỏng.')
   manualEnd=finish;timer=setTimeout(finish,16500)
   return waiting
  }
@@ -1633,18 +1634,22 @@ function localVoicePlace(name){
   try{
    if(!navigator.mediaDevices?.getUserMedia||!window.AudioContext||!window.WebAssembly)throw Error('Hãy mở bằng Chrome hoặc Edge qua HTTPS, hoặc nhập lệnh bên dưới.')
    const audio=new AudioContext()
-   shutdownMic=()=>audio.close().catch(()=>{})
-   await audio.resume()
-   if(!current(id))return
-   if(!loaded){
-    state('loading');status('Đang tải TinyASR tiếng Việt (khoảng 35 MB). Chờ thông báo “Đang nghe” rồi nói.')
+   // Capture from the first tap, even while the Vietnamese model is downloading.
+   const recording=record(id,audio).then(pcm=>{
+    if(current(id)&&pcm&&!loaded){
+     state('loading');status('Đã thu âm. Đang tải bộ nhận dạng tiếng Việt…')
+    }
+    return pcm
+   })
+   async function prepare(){
+    if(loaded)return
     const url=URL.createObjectURL(new Blob(['('+tinyWorker.toString()+')()'],{type:'text/javascript'}))
     try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
     await runWorker('boot')
     if(!current(id))return
     loaded=true
    }
-   const pcm=await record(id,audio)
+   const [pcm]=await Promise.all([recording,prepare()])
    if(!current(id)||!pcm)return
    shutdownMic=null;manualEnd=null
    state('decode');status('Đang nhận dạng tiếng Việt tại máy…')
