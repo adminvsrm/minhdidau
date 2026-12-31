@@ -6,11 +6,24 @@ Phát triển bởi **Long Ngo** · [MIT](LICENSE)
 
 ## Dựng hành trình nhiều chặng
 
-1. Bấm **Mẫu 3 chặng** để thử TP.HCM → Đà Lạt → Nha Trang → Đà Nẵng. Nút mẫu thay thế hành trình hiện tại. Các tuyến trong mẫu mang tính minh họa.
+1. Bấm **Mẫu 3 chặng** để thử TP.HCM → Đà Lạt → Nha Trang → Đà Nẵng. Nút mẫu thay thế hành trình hiện tại. Chặng ô tô Đà Lạt – Nha Trang dùng mạng đường thực tế. Máy bay và tàu hỏa đi theo đường mô phỏng.
 2. Chọn **+ Thêm điểm dừng** để nối điểm cuối hoặc chèn vào chặng đang chọn. Nhập tên, tọa độ hoặc chạm bản đồ. Điểm mới được dùng chung giữa hai chặng kề nhau.
 3. Chọn từng chặng trong danh sách để đổi phương tiện, màu và kiểu đường. A và B là hai đầu chặng đang sửa. Đảo chiều sẽ giữ phương tiện của từng chặng và đảo thứ tự các điểm tự vẽ.
 4. Nhấn **Xem phim hành trình** để xem từ đầu. Tắt **Camera bám theo** để giữ toàn cảnh. Dùng **Chỉnh tuyến** để trở lại bản đồ. Thanh phát trong chế độ chỉnh sửa dùng bản đồ 2D.
-5. Bật **Địa hình 3D** và chọn độ nổi. Trong phim và video, ứng dụng dựng bề mặt từ mẫu độ cao thực, dùng phép chiếu trực giao nghiêng, tô bóng địa hình và phóng đại độ cao. Camera di chuyển và thay đổi mức thu phóng, giữ hướng bắc cố định. Đây là hình minh họa, không dùng để đo đạc hay dẫn đường.
+5. Bật **Địa hình 3D** để dựng bề mặt từ dữ liệu độ cao. Phim dùng phối cảnh và phóng đại địa hình để dễ quan sát. Bản đồ chỉnh sửa vẫn ở chế độ 2D.
+
+## Camera 360°
+
+- Chọn từng chặng và bật **Chuyển góc điện ảnh**. Ở chế độ tự động, các chặng lần lượt dùng góc theo sau, song song, bay vòng và toàn cảnh. Có thể chọn riêng kiểu quay cho từng chặng. Camera chuyển dần qua điểm dừng. Các thanh chỉnh trong chế độ này áp dụng cho cả phim.
+- Khi xem phim, kéo ngang để xoay quanh mục tiêu, kéo dọc để nghiêng, cuộn hoặc chụm hai ngón để đổi độ cao. Thao tác này chuyển camera sang chế độ tự do. Bạn cũng có thể chọn khung phim rồi dùng phím mũi tên và phím cộng, trừ.
+- Góc xoay 0–360°, góc nghiêng 0–68° tính từ hướng nhìn thẳng xuống, độ cao tương đối 35–245% theo tỷ lệ cảnh. Tắt **Camera bám theo** để xoay quanh tâm hành trình. Khi nhìn từ xa có thể thấy mép vùng bản đồ đã tải.
+- Video dùng chế độ đang chọn khi bấm xuất. Chế độ tự do giữ góc đã chọn trong suốt phim. Các động tác kéo bằng tay không được ghi thành chuỗi chuyển động.
+
+## Bám đường thực tế
+
+Bấm **Bám đường thực tế** ở chặng đang chọn. Nếu đang dùng máy bay, thuyền hoặc tàu hỏa, nút này sẽ chuyển chặng sang ô tô. Chọn **Thêm điểm qua**, nhấn bản đồ theo thứ tự mong muốn rồi nhấn **Xong**. Kéo ghim để tính lại đường, hoàn tác hoặc xóa các điểm qua. **Thêm điểm dừng** tạo chặng riêng để đổi phương tiện.
+
+OSRM tính đường cho ô tô, SUV, xe đạp và đi bộ. Valhalla tính đường xe máy và xe buýt. Chế độ xe buýt mô phỏng đường xe có thể chạy, không cung cấp tuyến công cộng hoặc lịch chạy. Ghim được ghép lên mạng đường, độ lệch lớn hơn 500 m sẽ được báo lỗi. Khi dịch vụ lỗi, ứng dụng không tự thay đường thực tế bằng đường thẳng. Không có dữ liệu ùn tắc trực tiếp. Chỉ dùng để làm phim, không dùng để dẫn đường.
 
 ## Xuất video
 
@@ -23,7 +36,7 @@ Dùng Chrome hoặc Edge hiện đại qua HTTPS. WebCodecs ưu tiên H.264, d�
 Chọn **Việt Nam** để xem toàn quốc hoặc **Vừa tuyến** để căn lại hành trình. Dùng nút **Tối** và **Sáng** để đổi nền. Tải [index.html](https://github.com/adminvsrm/minhdidau/raw/refs/heads/main/index.html) và mở bằng Chrome, Edge hoặc Firefox phiên bản mới. Không cần cài đặt hay khóa API. Có thể đưa chính tệp này lên máy chủ web tĩnh.
 
 1. Chọn A và B bằng cách nhấn bản đồ, kéo ghim hoặc nhập địa danh rồi nhấn Enter và chọn kết quả. Tọa độ có dạng `10.243, 106.375`.
-2. Chọn phương tiện và kiểu đường. Ô tô, SUV, xe đạp và đi bộ hỗ trợ định tuyến qua OSRM. Các biểu tượng khác dùng đường thẳng, đường cong hoặc tuyến tự vẽ. Không dùng để dẫn đường.
+2. Chọn phương tiện và kiểu đường cho mỗi chặng.
 3. Trong chế độ tự vẽ, nhấn bản đồ theo thứ tự để thêm điểm giữa A và B. Kéo điểm để chỉnh, hoặc xóa điểm vừa thêm.
 4. Nhấn ▶ để phát, kéo thanh thời gian để tua. Thời lượng mặc định ở tốc độ 1× là 12 giây và độc lập với thời gian di chuyển ước tính.
 
@@ -34,7 +47,7 @@ Chọn **Việt Nam** để xem toàn quốc hoặc **Vừa tuyến** để căn
 - [Vietflex OpenMap](https://vietflexmap.github.io/openmap/) cung cấp bộ hiển thị MapLibre với nhãn tiếng Việt, nền sáng và tối của OpenFreeMap, OpenMapTiles và [OpenStreetMap](https://www.openstreetmap.org/copyright). Khi WebGL 2 không khả dụng hoặc nền vector gặp lỗi, ứng dụng dùng lớp Vietflex TEDP từ [tedp.vn](https://tedp.vn/) cho bản đồ và MP4.
 - Tìm kiếm lọc theo Việt Nam. Bộ lọc tọa độ sử dụng đường bao [Natural Earth 1:50m](https://www.naturalearthdata.com/) thuộc phạm vi công cộng, có vùng đệm và các vùng đảo gần đúng. Đây là bộ lọc giao diện. Có thể có sai lệch gần biên giới, bờ biển và đảo nhỏ. Khung nhìn vẫn có thể hiện một phần các nước lân cận. Đường thẳng và đường cong minh họa có thể vượt ngoài vùng chọn.
 - Google Fonts cung cấp [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro). Nếu không tải được, trình duyệt dùng phông hệ thống. Bố cục tự chuyển theo chiều rộng và hướng màn hình.
-- Bản đồ cần kết nối Internet. Khi tải bản đồ, dịch vụ nhận vùng hiển thị. Truy vấn ngoài danh sách địa danh có sẵn được gửi tới Photon (Komoot). Chế độ bám đường gửi tọa độ hai đầu tới routing.openstreetmap.de. Dịch vụ công cộng có thể giới hạn lượt truy cập.
+- Bản đồ cần kết nối Internet. Khi tải bản đồ, dịch vụ nhận vùng hiển thị. Truy vấn ngoài danh sách địa danh có sẵn được gửi tới Photon (Komoot). Chế độ bám đường gửi tọa độ các điểm tới routing.openstreetmap.de hoặc valhalla1.openstreetmap.de. Dịch vụ công cộng có thể giới hạn lượt truy cập.
 
 ## Giấy phép
 
